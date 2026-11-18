@@ -6,7 +6,7 @@ wordmark, the palette, or any page's one-line description:
 
     python3 tools/og/generate.py
 
-It writes eight 1200x630 PNGs into assets/og/.
+It writes nine 1200x630 PNGs into assets/og/.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ CARDS = [
         "file": "og-home.png",
         "eyebrow": "Computer engineering · India",
         "title": "Vedant Deshmukh",
-        "desc": "Computer engineering student in India. I build numerical systems and developer tools.",
+        "desc": "Computer engineering student in India. I rebuild software from scratch to see how it works.",
         "meta_left": "Glassbox · Hark · OpenLMlib · FMMS",
         "meta_right": "2026",
         "size": 84,
@@ -52,10 +52,10 @@ CARDS = [
     },
     {
         "file": "og-contact.png",
-        "eyebrow": "Email · Elsewhere",
+        "eyebrow": "Telegram · Elsewhere",
         "title": "Contact",
-        "desc": "Email is the fastest way to reach me. I read everything, and I reply when I can.",
-        "meta_left": "hey@colossen.com",
+        "desc": "Telegram is the fastest way to reach me. I read everything, and I reply when I can.",
+        "meta_left": "@Vedant_s_d",
         "meta_right": "2026",
         "size": 100,
     },

@@ -32,6 +32,23 @@
     unicode-range: U+0370-03FF;
 }
 
+/* Self-hosted so the data voice does not change with the operating system. */
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/ibm-plex-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/ibm-plex-mono-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --paper: #f7f4ec;
     --ink: #1b1915;
@@ -43,7 +60,7 @@
     --signal: #a0442a;
     --bronze: #c98a5e;
     --serif: "Newsreader", "Colossen Greek", Georgia, "Times New Roman", serif;
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
     --page: 1000px;
     --gutter: 40px;
 }
@@ -156,7 +173,9 @@ p {
 .name {
     position: relative;
     display: inline-flex;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
     font-size: 1.25rem;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -165,12 +184,29 @@ p {
     transition: color 120ms ease;
 }
 
+.name-primary {
+    display: block;
+}
+
+/* The alias is a running line, not a second logo. Uppercase mono keeps it
+   in the same voice as the rail without imitating small caps. */
 .name-alias {
-    font-variant-caps: small-caps;
-    letter-spacing: 0.03em;
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 120ms ease;
 }
 
 .name:hover {
+    color: var(--signal);
+}
+
+.name:hover .name-alias {
     color: var(--signal);
 }
 
@@ -377,10 +413,10 @@ p {
 
 .home-contact-note {
     max-width: 52ch;
-    margin-top: 16px;
-    font-size: 0.9375rem;
+    margin-top: 14px;
+    font-size: 1rem;
     line-height: 1.5;
-    color: var(--muted);
+    color: var(--ink-soft);
 }
 
 .home-links a {
@@ -827,7 +863,7 @@ p {
 
 .page-head .lede {
     margin-top: 18px;
-    max-width: 58ch;
+    max-width: 60ch;
 }
 
 .work-page {
@@ -2052,6 +2088,16 @@ p {
 
     .page-head {
         padding: 40px 0 32px;
+    }
+}
+
+@media (max-width: 380px) {
+    .masthead-inner {
+        gap: 12px;
+    }
+
+    .name {
+        font-size: 1.125rem;
     }
 }
 
