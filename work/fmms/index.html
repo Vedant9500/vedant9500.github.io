@@ -33,8 +33,9 @@
     <noscript>
         <style>.demo-controls, [data-demo-time], .demo-live { display: none; }</style>
     </noscript>
+    <script defer src="../../assets/motion.js"></script>
 </head>
-<body>
+<body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="masthead">
@@ -218,26 +219,37 @@
             </div>
 
             <nav class="project-next" aria-label="Project navigation">
-                <a class="project-prev" href="../openlmlib/"><span class="arrow-prev" aria-hidden="true"></span>Previous: OpenLMlib</a>
+                <a class="project-prev" href="../openlmlib/">
+                    <span class="direction"><span class="arrow-prev" aria-hidden="true"></span>Previous</span>
+                    <span class="project-name">OpenLMlib</span>
+                </a>
                 <a class="project-all" href="../">All work</a>
-                <a class="project-fwd" href="../freeze-bench/">Next: freeze-bench<span class="arrow-next" aria-hidden="true"></span></a>
+                <a class="project-fwd" href="../freeze-bench/">
+                    <span class="direction">Next<span class="arrow-next" aria-hidden="true"></span></span>
+                    <span class="project-name">freeze-bench</span>
+                </a>
             </nav>
         </article>
     </main>
 
     <footer class="footer">
         <div class="wrap footer-inner">
-            <p class="colophon"><span lang="grc">κολοσσός</span></p>
-            <div class="footer-meta">
-                <p>Colossen &middot; India &middot; IST</p>
-                <p class="footer-links">
-                    <a href="mailto:hey@colossen.com">Email</a>
-                    <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram</a>
-                    <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord</a>
-                </p>
+            <div class="footer-brand">
+                <p class="colophon" lang="grc">κολοσσός</p>
+                <p class="footer-meta">Colossen &middot; India &middot; IST</p>
             </div>
+            <p class="footer-links">
+                <a href="mailto:hey@colossen.com">Email</a>
+                <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord<span class="arrow" aria-hidden="true"></span></a>
+            </p>
+            <a class="back-top" href="#top" aria-label="Back to top">
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M10 17V3M4 9l6-6 6 6"/>
+                </svg>
+            </a>
         </div>
     </footer>
 

@@ -30,8 +30,9 @@
     <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="../assets/motion.js"></script>
 </head>
-<body>
+<body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="masthead">
@@ -52,6 +53,17 @@
 
     <main id="main">
         <section class="page-head wrap" aria-labelledby="page-title">
+            <svg class="diagram" viewBox="-130 -80 260 160" fill="none" stroke="var(--ink)" aria-hidden="true">
+                <path d="M-123 0H123M0-77V77" opacity=".6" stroke-dasharray="4 5"/>
+                <path d="M-125 0h10m-5-5v10M115 0h10m-5-5v10"/>
+                <circle r="62"/>
+                <circle r="56" stroke-dasharray="1 4"/>
+                <ellipse class="construction" pathLength="1" rx="112" ry="33" transform="rotate(-24)"/>
+                <ellipse class="construction" pathLength="1" rx="112" ry="33" transform="rotate(24)"/>
+                <path class="construction" pathLength="1" d="M-50 29 0-58 50 29Z"/>
+                <circle cx="102" cy="-46" r="5" fill="currentColor"/>
+                <circle r="28" fill="currentColor" stroke="none"/>
+            </svg>
             <h1 id="page-title">Work</h1>
             <p class="lede">Public projects, plus a few things I&rsquo;m still working on. Featured first, then by year.</p>
         </section>
@@ -70,35 +82,35 @@
             <ol class="index">
                 <li>
                     <span class="num">01</span>
-                    <a class="project" href="glassbox/">Glassbox<span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
+                    <a class="project" href="glassbox/"><span class="project-name">Glassbox</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
                     <span class="desc">Symbolic regression &middot; <span class="metric-phrase"><b class="metric">598/615</b> benchmark</span></span>
                     <span class="stack">Python, C++</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
                     <span class="num">02</span>
-                    <a class="project" href="hark/">Hark<span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
+                    <a class="project" href="hark/"><span class="project-name">Hark</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
                     <span class="desc">Native Linux command palette &middot; <span class="metric-phrase"><b class="metric">~8&nbsp;&micro;s</b> search</span></span>
                     <span class="stack">Rust, GTK4</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
                     <span class="num">03</span>
-                    <a class="project" href="openlmlib/">OpenLMlib<span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
+                    <a class="project" href="openlmlib/"><span class="project-name">OpenLMlib</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
                     <span class="desc">Persistent memory for coding agents &middot; <span class="metric-phrase"><b class="metric">76</b> MCP tools</span></span>
                     <span class="stack">Python, SQLite</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
                     <span class="num">04</span>
-                    <a class="project" href="fmms/">FMMS<span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
+                    <a class="project" href="fmms/"><span class="project-name">FMMS</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
                     <span class="desc">Fast-multipole N-body solver &middot; <span class="metric-phrase"><b class="metric">48&times;</b> vs direct</span></span>
                     <span class="stack">Rust</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
                     <span class="num">05</span>
-                    <a class="project" href="freeze-bench/">freeze-bench<span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
+                    <a class="project" href="freeze-bench/"><span class="project-name">freeze-bench</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
                     <span class="desc">Execution-graded coding benchmark &middot; <span class="metric-phrase"><b class="metric">32</b> tasks</span></span>
                     <span class="stack">Shell</span>
                     <span class="year">2026</span>
@@ -189,17 +201,22 @@
 
     <footer class="footer">
         <div class="wrap footer-inner">
-            <p class="colophon"><span lang="grc">κολοσσός</span></p>
-            <div class="footer-meta">
-                <p>Colossen &middot; India &middot; IST</p>
-                <p class="footer-links">
-                    <a href="mailto:hey@colossen.com">Email</a>
-                    <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram</a>
-                    <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord</a>
-                </p>
+            <div class="footer-brand">
+                <p class="colophon" lang="grc">κολοσσός</p>
+                <p class="footer-meta">Colossen &middot; India &middot; IST</p>
             </div>
+            <p class="footer-links">
+                <a href="mailto:hey@colossen.com">Email</a>
+                <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram<span class="arrow" aria-hidden="true"></span></a>
+                <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord<span class="arrow" aria-hidden="true"></span></a>
+            </p>
+            <a class="back-top" href="#top" aria-label="Back to top">
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M10 17V3M4 9l6-6 6 6"/>
+                </svg>
+            </a>
         </div>
     </footer>
 </body>

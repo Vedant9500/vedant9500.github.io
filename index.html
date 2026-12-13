@@ -53,21 +53,37 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/noto-serif-greek.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Pick one pair of faces before the name appears. A stalled download
+        // should neither hide the name indefinitely nor restyle it mid-read.
+        if (document.fonts) {
+            const root = document.documentElement;
+            root.classList.add("loading-name");
+            const timeout = setTimeout(() => showName(false), 1200);
+            function showName(loaded) {
+                if (!root.classList.contains("loading-name")) return;
+                clearTimeout(timeout);
+                if (!loaded) root.classList.add("fallback-name");
+                root.classList.remove("loading-name");
+            }
+            Promise.all([
+                document.fonts.load('400 1em Newsreader', 'Vedant'),
+                document.fonts.load('italic 400 1em Newsreader', 'Deshmukh')
+            ]).then(() => showName(true), () => showName(false));
+        }
+    </script>
+    <script defer src="assets/motion.js"></script>
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="rail">
-        <span class="rail-mark" aria-hidden="true"></span>
-        <span class="rail-name">Colossen</span>
-        <span class="rail-greek" lang="grc" aria-hidden="true">&kappa;&omicron;&lambda;&omicron;&sigma;&sigma;&#972;&sigmaf;</span>
-    </div>
-
-    <div class="home-shell">
+    <div class="home-shell wrap">
         <header class="home-nav">
+            <div class="wordmark">Colossen <span lang="grc" aria-hidden="true">κολοσσός</span></div>
             <nav class="nav" aria-label="Primary">
                 <a href="work/">Work</a>
                 <a href="about/">About</a>
@@ -77,39 +93,118 @@
 
         <main id="main">
             <section class="home" aria-labelledby="intro-title">
-                <h1 class="home-title" id="intro-title">Vedant Deshmukh</h1>
-                <p class="home-lede">Computer engineering student in India. I don&rsquo;t like treating software like a black box, so I usually end up rebuilding things from scratch to see how they work. The longer version is on the <a href="work/">Work</a> page.</p>
+                <h1 class="home-title" id="intro-title">Vedant <em>Deshmukh</em></h1>
+                <svg class="column" aria-hidden="true" width="440" height="410" viewBox="0 0 440 410" fill="none" stroke="#30281e" stroke-linejoin="round">
+                  <defs>
+                    <clipPath id="back"><rect width="450" height="213"/></clipPath>
+                    <clipPath id="front"><rect y="213" width="450" height="180"/></clipPath>
+                    <pattern id="shade" width="3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                      <path d="M1 0V4" stroke-width=".9"/>
+                    </pattern>
+                    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+                      <path d="M0 1H4" stroke="#f7f4ec" opacity=".23" stroke-width=".8"/>
+                    </pattern>
+                    <linearGradient id="fade" x2="0" y2="1">
+                      <stop offset=".76" stop-color="white"/>
+                      <stop offset="1" stop-color="white" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="base"><rect width="440" height="405" fill="url(#fade)" stroke="none"/></mask>
+                    <g id="flute">
+                      <path d="M0 404V232Q10 211 20 232V404" fill="url(#shade)"/>
+                      <path d="M5 404V236Q7 223 19 233V404" fill="#f7f4ec" stroke-width=".7"/>
+                      <path d="M2 245V385M8 239V370M10 242V335M18 241V387" stroke-width=".65"/>
+                    </g>
+                    <g id="half">
+                      <use href="#flute" x="223"/>
+                      <use href="#flute" transform="translate(249) scale(.91 1)"/>
+                      <use href="#flute" transform="translate(273) scale(.73 1)"/>
+                      <use href="#flute" transform="translate(292) scale(.47 1)"/>
+                      <path d="M306 221V405M304 221V405"/>
+                      <path d="M220 133H342C425 133 418 240 353 240C291 240 299 155 352 164L318 156H220" fill="#f7f4ec" stroke="none"/>
+                      <path d="M220 133H342C425 133 418 240 353 240C291 240 299 155 352 164C395 171 382 226 351 219C322 213 332 179 352 184C367 188 361 207 350 202" stroke-width="2"/>
+                      <path d="M220 138H342C414 138 414 234 353 234C301 234 305 161 352 169C388 176 380 220 351 214C329 209 335 184 351 188"/>
+                      <path d="M220 142H341C408 142 408 229 353 229C308 229 311 168 352 174C382 180 374 215 352 210C336 206 339 190 350 191" stroke="url(#shade)" stroke-width="5"/>
+                      <path d="M220 145H342C403 145 403 226 353 226C315 226 313 172 352 177C378 181 371 212 352 207"/>
+                      <circle cx="350" cy="195" r="7" fill="#f7f4ec"/>
+                      <circle cx="350" cy="195" r="4" fill="url(#shade)"/>
+                    </g>
+                    <g id="egg">
+                      <path d="M-11 172Q0 223 11 172" fill="#f7f4ec"/>
+                      <path d="M-8 173Q0 208 8 173" fill="url(#shade)"/>
+                      <path d="M-5 173Q2 201 7 173" fill="#f7f4ec"/>
+                    </g>
+                  </defs>
+                  <!-- Solar disc and construction lines -->
+                  <circle cx="220" cy="164" r="137" fill="#bf502f" stroke="none"/>
+                  <circle cx="220" cy="164" r="137" fill="url(#grain)" stroke="none"/>
+                  <g stroke-width=".7" opacity=".6">
+                    <path d="M220 6V398M22 195H420M47 76V340M393 76V340M24 108H416M24 313H416" stroke-dasharray="4 5"/>
+                    <path d="M40 108H54M47 101V115M386 108H400M393 101V115M40 313H54M47 306V320M386 313H400M393 306V320"/>
+                  </g>
+                  <ellipse cx="220" cy="213" rx="222" ry="79" transform="rotate(-26 220 213)"/>
+                  <g transform="rotate(-26 220 213)" clip-path="url(#back)">
+                    <path class="planet" d="M24 250.1A222 79 0 0 0 416 175.9A222 79 0 0 0 24 250.1" pathLength="100" stroke="#a0442a" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 100"/>
+                  </g>
+                  <g mask="url(#base)">
+                    <path fill="#f7f4ec" d="M134 204H306V405H134Z"/>
+                    <path fill="#f7f4ec" d="M105 140H335L306 205H134Z"/>
+                    <path fill="url(#shade)" d="M105 140H335L306 205H134Z"/>
+                    <use href="#egg" x="148"/><use href="#egg" x="172"/><use href="#egg" x="196"/>
+                    <use href="#egg" x="220"/><use href="#egg" x="244"/><use href="#egg" x="268"/><use href="#egg" x="292"/>
+                    <path fill="#f7f4ec" d="M128 198H312V205H128ZM130 207H310V218H130Z"/>
+                    <path d="M128 201H312M130 210H310M130 214H310M130 216H310"/>
+                    <path fill="url(#shade)" d="M54 109H386V118L373 139H67L54 118Z"/>
+                    <path fill="#f7f4ec" d="M54 109H386V116H54ZM60 121H380V125H60ZM86 130H354V172H86Z"/>
+                    <path d="M66 128H374M87 168H353M87 165H353M87 161H353"/>
+                    <use href="#half"/><use href="#half" transform="translate(440) scale(-1 1)"/>
+                  </g>
+                  <path d="M-2 213A222 79 0 0 0 442 213" transform="rotate(-26 220 213)" stroke="#a0442a" stroke-width="1.4"/>
+                  <g transform="rotate(-26 220 213)" clip-path="url(#front)">
+                    <path class="planet" d="M24 250.1A222 79 0 0 0 416 175.9A222 79 0 0 0 24 250.1" pathLength="100" stroke="#a0442a" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 100"/>
+                  </g>
+                  <circle cx="419.5" cy="115.7" r="4" fill="#30281e"/>
+                </svg>
+                <div class="home-copy">
+                    <p class="home-lede">I study computer engineering in India. I don&rsquo;t like treating software like a black box, so I usually end up rebuilding things from scratch to see how they work.</p>
+                    <p class="languages">Rust &nbsp; / &nbsp; C++ &nbsp; / &nbsp; Python</p>
+                </div>
+            </section>
 
-                <dl class="home-facts">
-                    <div>
-                        <dt>Focus</dt>
-                        <dd>Equation discovery and N-body simulation</dd>
-                    </div>
-                    <div>
-                        <dt>Stack</dt>
-                        <dd>Rust, C++, Python</dd>
-                    </div>
-                    <div>
-                        <dt>Based</dt>
-                        <dd>India &middot; IST</dd>
-                    </div>
-                    <div>
-                        <dt>Updated</dt>
-                        <dd>November 2026</dd>
-                    </div>
-                </dl>
+            <section aria-labelledby="selected-title">
+                <div class="selected-head">
+                    <h2 id="selected-title">Selected work</h2>
+                    <a href="work/">All projects <span class="arrow-next" aria-hidden="true"></span></a>
+                </div>
+                <a class="selection" href="work/glassbox/">
+                    <span class="num">01</span> <span class="project-name">Glassbox</span>
+                    <span class="summary">Finding equations from data</span>
+                    <small>Python, C++</small>
+                    <span class="arrow-next" aria-hidden="true"></span>
+                </a>
+                <a class="selection" href="work/fmms/">
+                    <span class="num">02</span> <span class="project-name">FMMS</span>
+                    <span class="summary">Fast multipole solver for N-body simulations</span>
+                    <small>Rust</small>
+                    <span class="arrow-next" aria-hidden="true"></span>
+                </a>
+                <a class="selection" href="work/hark/">
+                    <span class="num">03</span> <span class="project-name">Hark</span>
+                    <span class="summary">Native command palette for Linux</span>
+                    <small>Rust, GTK4</small>
+                    <span class="arrow-next" aria-hidden="true"></span>
+                </a>
+            </section>
 
-                <section class="home-contact" id="contact" aria-labelledby="contact-title">
-                    <h2 class="vh" id="contact-title">Contact</h2>
-                    <p class="home-links">
-                        <a href="mailto:hey@colossen.com">Email</a>
-                        <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
-                        <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arrow" aria-hidden="true"></span></a>
-                        <a class="home-link-primary" href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram<span class="arrow" aria-hidden="true"></span></a>
-                        <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord<span class="arrow" aria-hidden="true"></span></a>
-                    </p>
-                    <p class="home-contact-note">Telegram is the fastest way to reach me. I read everything, and I reply when I can.</p>
-                </section>
+            <section class="home-contact" id="contact" aria-labelledby="contact-title">
+                <h2 class="vh" id="contact-title">Contact</h2>
+                <p class="home-links">
+                    <a href="mailto:hey@colossen.com">Email</a>
+                    <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
+                    <a href="https://www.linkedin.com/in/vedant-deshmukh-82441928b/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="arrow" aria-hidden="true"></span></a>
+                    <a class="home-link-primary" href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram<span class="arrow" aria-hidden="true"></span></a>
+                    <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord<span class="arrow" aria-hidden="true"></span></a>
+                </p>
+                <p class="home-contact-note">Telegram is the fastest way to reach me. I read everything, and I reply when I can.</p>
             </section>
         </main>
     </div>
