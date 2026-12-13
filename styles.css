@@ -1577,6 +1577,63 @@ p {
     background: transparent;
 }
 
+/* Lily model comparison -------------------------------------- */
+
+.linn-results {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--ink-soft);
+    font: .8125rem var(--mono);
+    text-align: right;
+}
+
+.linn-results :is(th, td) {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+}
+
+.linn-results thead {
+    font-size: .75rem;
+    color: var(--muted);
+}
+
+.linn-results th:first-child {
+    text-align: left;
+}
+
+.linn-results tbody th {
+    font: 1rem var(--serif);
+}
+
+.linn-results td:nth-child(2) {
+    width: 60%;
+    position: relative;
+}
+
+.linn-results .bar-track {
+    position: absolute;
+    inset: calc(50% - 3px) 4rem auto 0;
+}
+
+.linn-results tbody tr:first-child {
+    color: var(--signal);
+}
+
+.linn-results tr:not(:first-child) .bar-fill {
+    background: var(--muted);
+}
+
+@container (max-width: 440px) {
+    .linn-results td:nth-child(2) {
+        width: 43%;
+    }
+
+    .linn-results .bar-track {
+        right: 3rem;
+    }
+}
+
 /* Task contract table ---------------------------------------- */
 
 .contract {

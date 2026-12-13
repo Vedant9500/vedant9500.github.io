@@ -36,6 +36,7 @@ FILES=(
   about/index.html
   contact/index.html
   work/index.html
+  work/linn/index.html
   work/glassbox/index.html
   work/fmms/index.html
   work/freeze-bench/index.html

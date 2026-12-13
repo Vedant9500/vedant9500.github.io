@@ -6,7 +6,7 @@ wordmark, the palette, or any page's one-line description:
 
     python3 tools/og/generate.py
 
-It writes nine 1200x630 PNGs into assets/og/.
+It writes 1200x630 PNGs into assets/og/.
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ CARDS = [
         "eyebrow": "Computer engineering · India",
         "title": "Vedant Deshmukh",
         "desc": "Computer engineering student in India. I rebuild software from scratch to see how it works.",
-        "meta_left": "Glassbox · Hark · OpenLMlib · FMMS",
+        "meta_left": "Lily Flash · Glassbox · FMMS · Hark",
         "meta_right": "2026",
         "size": 84,
     },
@@ -36,8 +36,8 @@ CARDS = [
         "file": "og-work.png",
         "eyebrow": "Index",
         "title": "Work",
-        "desc": "Eight public projects across numerical systems, developer tools, and benchmarks.",
-        "meta_left": "598/615 · ~8 µs · 48×",
+        "desc": "Nine public projects, from a tiny chess transformer to a fast multipole solver.",
+        "meta_left": "Lily Flash · Glassbox · FMMS · Hark",
         "meta_right": "2026",
         "size": 100,
     },
@@ -56,6 +56,15 @@ CARDS = [
         "title": "Contact",
         "desc": "Telegram is the fastest way to reach me. I read everything, and I reply when I can.",
         "meta_left": "@Vedant_s_d",
+        "meta_right": "2026",
+        "size": 100,
+    },
+    {
+        "file": "og-linn.png",
+        "eyebrow": "Selected work · Chess",
+        "title": "Lily Flash",
+        "desc": "A 742,795-parameter chess transformer that solves 74.6% of DeepMind’s puzzles without search.",
+        "meta_left": "7,456 / 10,000 puzzles · One pass per move",
         "meta_right": "2026",
         "size": 100,
     },

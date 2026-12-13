@@ -22,6 +22,7 @@ C++, and Python.
   of private ones.
 - [About](https://colossen.com/about/): background, projects, off-screen.
 - [Contact](https://colossen.com/contact/): Telegram, email, other profiles, and location.
+- [Lily Flash](https://colossen.com/work/linn/): a 742,795-parameter chess transformer.
 - [Glassbox](https://colossen.com/work/glassbox/): symbolic regression.
 - [FMMS](https://colossen.com/work/fmms/): fast-multipole N-body in Rust,
   with a live 160-body browser demo.
@@ -32,6 +33,13 @@ C++, and Python.
   for coding agents, with 76 MCP tools.
 
 ## Public projects
+
+### Lily Flash (LiNN)
+Flash v4 is the smallest model in Vedant's Lily chess engine. It solved
+7,456 of DeepMind's 10,000 chess puzzles (74.6%) without tree search,
+with one forward pass per move. The code is public. Flash weights are local.
+Stack: Rust, PyTorch.
+https://github.com/Vedant9500/LiNN
 
 ### Glassbox
 Symbolic regression engine that recovers readable equations from data.
@@ -84,4 +92,4 @@ https://github.com/Vedant9500/Jikan_Filler_Fetcher
 
 Other repositories are private until they are ready to be read. A selection is
 named with one-line descriptions on the Work page: assay, rt-approx,
-rusty-ocean, grist, LiNN, CLOE, VEA, AD-DSP, Blastd.
+rusty-ocean, grist, CLOE, VEA, AD-DSP, Blastd.
