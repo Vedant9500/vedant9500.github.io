@@ -36,8 +36,10 @@ C++, and Python.
 
 ### Lily Flash (LiNN)
 Flash v4 is the smallest model in Vedant's Lily chess engine. It solved
-7,456 of DeepMind's 10,000 chess puzzles (74.6%) without tree search,
-with one forward pass per move. The code is public. Flash weights are local.
+7,434 of DeepMind's 10,000 chess puzzles (74.34%) without tree search,
+with one forward pass per move. Play the model directly in the browser.
+With search at 400 evaluations per move, it solved 968 of 1,000 puzzles.
+Weights: https://huggingface.co/vedant95/lily-v4-flash
 Stack: Rust, PyTorch.
 https://github.com/Vedant9500/LiNN
 

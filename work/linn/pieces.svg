@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <path id="base" d="M11 36h26l3 6H8z"/>
+    <symbol id="p" viewBox="0 0 48 48">
+      <path d="M12 36q8-4 8-15a7 7 0 1 1 8 0q0 11 8 15z"/>
+      <path d="M18 23h12" stroke="currentColor"/>
+      <use href="#base"/>
+    </symbol>
+    <symbol id="r" viewBox="0 0 48 48">
+      <path d="M10 7h7v6h4V7h6v6h4V7h7v11l-5 4v10l4 4H11l4-4V22l-5-4z"/>
+      <path d="M12 18h24M16 22h16M16 32h16" stroke="currentColor"/>
+      <use href="#base"/>
+    </symbol>
+    <symbol id="n" viewBox="0 0 48 48">
+      <path d="M12 36c1-7 11-8 12-16l-7 4-4 5-6-4 6-11 6-4-1-6 7 4C38 8 39 23 37 36z"/>
+      <path d="M25 12q10 6 7 20M11 23l1-1" stroke="currentColor" fill="none"/>
+      <circle cx="18" cy="16" r="1.6" fill="currentColor" stroke="none"/>
+      <use href="#base"/>
+    </symbol>
+    <symbol id="b" viewBox="0 0 48 48">
+      <circle cx="24" cy="7" r="3"/>
+      <path d="M18 28C8 23 18 14 24 9c6 5 16 14 6 19l-1 3 8 5H11l8-5z"/>
+      <path d="M17 28h14M29 15l-6 7" stroke="currentColor"/>
+      <use href="#base"/>
+    </symbol>
+    <symbol id="q" viewBox="0 0 48 48">
+      <path d="M12 29 6 13l11 8 7-14 7 14 11-8-6 16-3 3 4 4H11l4-4z"/>
+      <path d="M13 28q11-4 22 0M16 32q8-3 16 0" stroke="currentColor" fill="none"/>
+      <circle cx="6" cy="12" r="2.5"/><circle cx="24" cy="7" r="2.5"/><circle cx="42" cy="12" r="2.5"/>
+      <use href="#base"/>
+    </symbol>
+    <symbol id="k" viewBox="0 0 48 48">
+      <path d="M24 4v10M19 8h10" stroke-width="3"/>
+      <path d="M13 29C1 18 12 11 19 17q5-10 10 0c7-6 18 1 6 12l-2 3 4 4H11l4-4z"/>
+      <path d="M19 17q5 5 5 9 0-4 5-9M14 28q10-4 20 0M16 32q8-3 16 0" stroke="currentColor" fill="none"/>
+      <use href="#base"/>
+    </symbol>
+  </defs>
+</svg>

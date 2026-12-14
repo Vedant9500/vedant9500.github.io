@@ -1,0 +1,289 @@
+.flash-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin-top: 22px;
+    font-size: 1rem;
+}
+
+.flash-links a {
+    text-underline-offset: 4px;
+}
+
+#play-flash, #flash button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 8px 14px;
+    touch-action: manipulation;
+}
+
+#play-flash:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px 10px 13px;
+    color: var(--paper);
+    background: var(--signal);
+    border-color: var(--signal);
+    font-size: 1.0625rem;
+}
+
+#play-flash svg {
+    fill: var(--paper);
+    stroke: var(--paper);
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    color: var(--signal);
+}
+
+#play-flash:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+body:has(#flash[open]) {
+    overflow: hidden;
+}
+
+#flash, #promote {
+    margin: auto;
+    border: 1px solid var(--rule-strong);
+    padding: clamp(12px, 3vw, 26px);
+    color: var(--ink);
+    background: var(--paper);
+    max-height: 96dvh;
+    max-width: 96vw;
+    overscroll-behavior: contain;
+}
+
+#flash::backdrop, #promote::backdrop {
+    background: rgb(27 25 21 / 60%);
+}
+
+#flash header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+#flash :is(h2, h3) {
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    font-size: 1.7rem;
+}
+
+#flash header span, #flash legend {
+    font: .72rem var(--mono);
+    color: var(--signal);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+#flash #close-game {
+    margin-left: auto;
+    font: 1.8rem/1 var(--serif);
+    padding: 4px;
+    width: 38px;
+    height: 38px;
+    border: none;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(320px, 68dvh, 500px)) 200px;
+    gap: 24px;
+}
+
+.game-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+#game-help {
+    margin-top: 6px;
+    color: var(--ink-soft);
+}
+
+#moves {
+    flex: 1 1 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    padding: 10px 0;
+    border-block: 1px solid var(--rule);
+    font: .8125rem/1.9 var(--mono);
+}
+
+#flash fieldset {
+    display: flex;
+    gap: 8px;
+    border: none;
+    min-width: 0;
+}
+
+#flash fieldset button {
+    flex: 1;
+    padding-inline: 4px;
+}
+
+#flash legend, #promote p {
+    margin-bottom: 8px;
+}
+
+#flash button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+#flash :is(.game-side, #promote) button:enabled:hover, #flash #close-game:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    align-self: start;
+    aspect-ratio: 1;
+    border: 1px solid var(--ink-soft);
+    background: var(--rule);
+    user-select: none;
+}
+
+#flash .chess-board button {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    position: relative;
+    background: #ede1ca;
+    font: clamp(.55rem, 1.4vw, .7rem)/1 var(--mono);
+    color: #754936;
+}
+
+#flash .chess-board :is(button:nth-child(16n+2), button:nth-child(16n+4),
+    button:nth-child(16n+6), button:nth-child(16n+8), button:nth-child(16n+9),
+    button:nth-child(16n+11), button:nth-child(16n+13), button:nth-child(16n+15)) {
+    background: #ad795b;
+    color: #fff9ec;
+}
+
+.chess-board button::before, .chess-board button::after {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.chess-board button::before {
+    content: attr(data-rank);
+    top: 3%;
+    left: 4%;
+}
+
+.chess-board button::after {
+    content: attr(data-file);
+    bottom: 3%;
+    right: 4%;
+}
+
+.chess-board svg {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    inset: 6%;
+    stroke: #221e19;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    color: #221e19;
+    fill: #fffaf0;
+    pointer-events: none;
+}
+
+.chess-board .dark svg {
+    fill: #221e19;
+    color: var(--paper);
+}
+
+.chess-board button.last {
+    box-shadow: inset 0 0 0 50px #f6cb4055;
+}
+
+.chess-board button.check {
+    box-shadow: inset 0 0 0 50px #c5282277;
+}
+
+.chess-board button.selected {
+    box-shadow: inset 0 0 0 4px #81331f;
+}
+
+#flash .chess-board button.target {
+    background-image: radial-gradient(circle, #342a20aa 18%, transparent 20%);
+}
+
+.chess-board .target:has(svg) {
+    box-shadow: inset 0 0 0 4px #81331f;
+}
+
+.chess-board button:focus-visible {
+    z-index: 2;
+    outline: 3px solid #244c74;
+    outline-offset: -3px;
+}
+
+@media (max-width: 660px) {
+    .game-layout {
+        grid-template-columns: min(86vw, max(310px, 56dvh));
+        gap: 14px;
+    }
+
+    #flash header {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    #flash header span, #flash legend {
+        font-size: .62rem;
+    }
+
+    #flash :is(h2, h3) {
+        font-size: 1.35rem;
+    }
+
+    .game-side {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #game-help {
+        font-size: .875rem;
+    }
+
+    #moves, #flash fieldset {
+        grid-column: 1 / -1;
+    }
+
+    #moves {
+        max-height: 3.6em;
+        padding: 0;
+    }
+
+    #moves:empty {
+        display: none;
+    }
+
+    #flash #undo {
+        grid-area: 1 / 2;
+    }
+}
