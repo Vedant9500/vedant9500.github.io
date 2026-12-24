@@ -1,15 +1,52 @@
+/* Newsreader instances pinned to the weights this site uses (400/500/600)
+   and subset to the site's character set. The opsz axis is kept, so optical
+   sizing still tracks font size. Regenerate from the full variable fonts:
+   pin wght, then pyftsubset --flavor=woff2 --layout-features='*' --no-hinting
+   with ASCII + Latin-1 letters + site punctuation (incl. U+2212). */
 @font-face {
     font-family: "Newsreader";
-    src: url("fonts/newsreader-latin.woff2") format("woff2");
-    font-weight: 400 600;
+    src: url("fonts/newsreader-400.woff2") format("woff2");
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
     font-family: "Newsreader";
-    src: url("fonts/newsreader-italic-latin.woff2") format("woff2");
-    font-weight: 400 600;
+    src: url("fonts/newsreader-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader-italic-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader-italic-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader-italic-600.woff2") format("woff2");
+    font-weight: 600;
     font-style: italic;
     font-display: swap;
 }
