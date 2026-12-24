@@ -1,7 +1,7 @@
 """Rebuild the self-contained, searchless browser demo.
 
 Run python3 tools/linn/build.py /path/to/LiNN with the wasm32-unknown-unknown
-Rust target installed and the published lily_v4_flash.bin in LiNN/nets.
+Rust target installed and the published lily_v5_flash.bin in LiNN/nets.
 The build only reads the checkout. It uses a fixed revision and weights.
 """
 import hashlib
@@ -14,8 +14,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEST = HERE.parents[1] / "work/linn/flash.wasm"
-REV = "1c824c2ba1256dc14de4e47ef649639dab8af722"
-SHA = "a4be1203c1ca8bb422f2c19b4b24d63028abb8284d8084e62b2f5831cd5dca4e"
+REV = "ff92d05157ad9b182569eb957eaefbe37b1dc87d"
+SHA = "3d60e55e8d40d8e3c0e71a93ac0a3740c9e6782472263f76f137223e4013816e"
 
 
 def portable(source):
@@ -23,9 +23,12 @@ def portable(source):
     source = source.replace("use rayon::prelude::*;", "")
     source = source.replace("rayon::current_num_threads() > 1", "false")
     source = source.replace(".par_chunks_mut(", ".chunks_mut(")
-    # Some x86-only calls lack compile-time guards in this revision.
-    source = re.sub(r"if avx512f_available\(\) \{.*?\n +\} else \{", "{", source, flags=re.S)
-    source = source.replace("unsafe { matmul_nt_avx2(&a[m0 * k..], b, bias, c_slice, m_cnt, n, k) }", "unreachable!()")
+    # x86 kernels are cfg(target_arch = "x86_64")-guarded in this revision and
+    # avx512f_available() is already false off x86_64. Force the calls to false
+    # so the scalar else-branches run; the cfg(not(x86)) unreachable!() arms sit
+    # in dead branches. Negative lookbehind keeps the fn definitions intact.
+    source = re.sub(r"(?<!fn )avx512f_available\(\)", "false", source)
+    source = re.sub(r"(?<!fn )avx512bf16_available\(\)", "false", source)
     # wasm32-unknown-unknown has no filesystem, environment or native clock.
     source = source.replace('std::env::var_os("LINN_NO_INT8").is_none()', 'false')
     source = re.sub(r"let b = std::fs::read\(path\).*?;", 'let b = include_bytes!("flash.bin");', source)
@@ -35,11 +38,11 @@ def portable(source):
 
 
 def build(repo, root):
-    weights = repo / "nets/lily_v4_flash.bin"
+    weights = repo / "nets/lily_v5_flash.bin"
     if hashlib.sha256(weights.read_bytes()).hexdigest() != SHA:
-        raise ValueError("Expected the published Lily Flash v4 weights")
+        raise ValueError("Expected the published Lily Flash v5 weights")
     shutil.copyfile(weights, root / "flash.bin")
-    for name in ("net.rs", "pawn_net.rs", "board.rs"):
+    for name in ("net.rs", "pawn_net.rs", "board.rs", "prep_v2.rs"):
         data = subprocess.check_output(["git", "-C", repo, "show", f"{REV}:src/{name}"], text=True)
         (root / name).write_text(portable(data))
     shutil.copyfile(HERE / "lib.rs", root / "lib.rs")

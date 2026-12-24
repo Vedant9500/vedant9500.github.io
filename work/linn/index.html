@@ -4,23 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lily Flash | Chasing the world’s smallest chess model</title>
-    <meta name="description" content="I trained a 742,795-parameter chess transformer on my laptop. Lily Flash solved 7,434 of DeepMind’s 10,000 chess puzzles without tree search.">
+    <meta name="description" content="I trained a 740,061-parameter chess transformer on my laptop. Lily Flash v5 solved 7,799 of DeepMind’s 10,000 chess puzzles without tree search.">
     <meta name="author" content="Vedant Deshmukh">
     <meta name="theme-color" content="#f7f4ec">
     <meta name="color-scheme" content="light">
 
     <meta property="og:title" content="Lily Flash | Chasing the world’s smallest chess model">
-    <meta property="og:description" content="I trained a 742,795-parameter chess transformer on my laptop. Lily Flash solved 7,434 of DeepMind’s 10,000 chess puzzles without tree search.">
+    <meta property="og:description" content="I trained a 740,061-parameter chess transformer on my laptop. Lily Flash v5 solved 7,799 of DeepMind’s 10,000 chess puzzles without tree search.">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Colossen">
     <meta property="og:url" content="https://colossen.com/work/linn/">
     <meta property="og:image" content="https://colossen.com/assets/og/og-linn.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Lily Flash, a 742,795-parameter chess model. 74.34% on DeepMind’s puzzle set without search.">
+    <meta property="og:image:alt" content="Lily Flash v5, a 740,061-parameter chess model. 77.99% on DeepMind’s puzzle set without search.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lily Flash | Chasing the world’s smallest chess model">
-    <meta name="twitter:description" content="I trained a 742,795-parameter chess transformer on my laptop. Lily Flash solved 7,434 of DeepMind’s 10,000 chess puzzles without tree search.">
+    <meta name="twitter:description" content="I trained a 740,061-parameter chess transformer on my laptop. Lily Flash v5 solved 7,799 of DeepMind’s 10,000 chess puzzles without tree search.">
     <meta name="twitter:image" content="https://colossen.com/assets/og/og-linn.png">
 
     <link rel="canonical" href="https://colossen.com/work/linn/">
@@ -30,9 +30,9 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "Lily Flash",
-        "alternateName": ["LiNN", "Lily Flash v4"],
+        "alternateName": ["LiNN", "Lily Flash v5"],
         "url": "https://colossen.com/work/linn/",
-        "description": "Flash v4 is a 742,795-parameter transformer for the Lily chess engine. It solved 7,434 of 10,000 DeepMind chess puzzles without search.",
+        "description": "Flash v5 is a 740,061-parameter transformer for the Lily chess engine. It solved 7,799 of 10,000 DeepMind chess puzzles without search.",
         "author": {
             "@type": "Person",
             "name": "Vedant Deshmukh",
@@ -80,13 +80,13 @@
                     <div class="project-head-main">
                         <p class="crumb"><a href="../">Work</a> <span aria-hidden="true">/</span> Lily Flash</p>
                         <h1>Lily Flash</h1>
-                        <p class="project-abstract">I trained a chess transformer with 742,795 parameters on my laptop. It solved 74.34% of DeepMind’s 10,000 puzzles without looking a move ahead.</p>
+                        <p class="project-abstract">I trained a chess transformer with 740,061 parameters on my laptop. It solved 77.99% of DeepMind’s 10,000 puzzles without looking a move ahead.</p>
                         <div class="flash-links">
                             <button type="button" id="play-flash" aria-haspopup="dialog" hidden>
                                 <svg viewBox="0 0 48 48" width="23" height="23" aria-hidden="true"><use href="pieces.svg#n"/></svg>
                                 Play Lily Flash
                             </button>
-                            <a href="https://huggingface.co/vedant95/lily-v4-flash">Weights<span class="arrow" aria-hidden="true"></span></a>
+                            <a href="https://huggingface.co/vedant95/lily-v5-flash">Weights<span class="arrow" aria-hidden="true"></span></a>
                         </div>
                     </div>
                     <dl class="project-meta">
@@ -146,7 +146,7 @@
                         <h2 class="section-label" id="size-title">How small?</h2>
                         <div class="project-body">
                             <p>The default model in my chess engine, Lily, has 3.16 million parameters. I wanted to see how much chess it would still know if I cut that down to a quarter of the size.</p>
-                            <p>Flash v4 got 7,434 puzzles right, 606 fewer than the bigger model. The closest comparison I found was <a href="https://github.com/d3xvn/pawn">Pawn</a>. It scored 74.6% on the same test. Flash came within 0.26 percentage points with about 21% fewer parameters.</p>
+                            <p>Flash v5 got 7,799 puzzles right, 241 fewer than the bigger model. The closest comparison I found was <a href="https://github.com/Xtardy/tinypawn">TinyPawn David</a>. It scored 77.5% on the same test with 0.88 million parameters, so Flash v5 is ahead on puzzles with about 16% fewer weights. David still leads in games, though. Over 1,000 searchless games it came out 36 Elo ahead, so solving puzzles and playing chess are not quite the same thing.</p>
 
                             <figure class="project-aside">
                                 <figcaption class="data-pane-label">
@@ -163,19 +163,19 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <th scope="row">Lily Flash v4</th>
-                                            <td><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:23.51%"></span></span>743K</td>
-                                            <td>74.34%</td>
+                                            <th scope="row">Lily Flash v5</th>
+                                            <td><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:23.43%"></span></span>740K</td>
+                                            <td>77.99%</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">TinyPawn David</th>
+                                            <td><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:27.85%"></span></span>880K</td>
+                                            <td>77.5%</td>
                                         </tr>
                                         <tr>
                                             <th scope="row">Pawn</th>
                                             <td><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:29.81%"></span></span>942K</td>
                                             <td>74.6%</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Lily v3</th>
-                                            <td><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>3.16M</td>
-                                            <td>77.73%</td>
                                         </tr>
                                         <tr>
                                             <th scope="row">Lily v2</th>
@@ -187,26 +187,24 @@
                                 <p class="data-note">One forward pass per move. To <a href="https://github.com/Vedant9500/LiNN/blob/main/src/bin/puzzles_fast.rs">count as solved</a>, every move has to match the solution unless the model finds another checkmate.</p>
                             </figure>
 
-                            <p>Is it the world’s smallest chess model? By parameter count alone, <a href="https://brimkern.com/kern">Kern 0</a> is smaller. It reuses one transformer block six times and has 244,000 parameters. As of December 2026, Flash is the smallest chess model I could find that solves at least 74% of <a href="https://github.com/google-deepmind/searchless_chess">DeepMind’s puzzle set</a> without search.</p>
+                            <p>Is it the world’s smallest chess model? By parameter count alone, <a href="https://brimkern.com/kern">Kern 0</a> is smaller. It reuses one transformer block six times and has 244,000 parameters. As of December 2026, Flash v5 is the smallest non-weight-shared chess transformer I could find that solves at least 74% of <a href="https://github.com/google-deepmind/searchless_chess">DeepMind’s puzzle set</a> without search. It is also the strongest sub-1M model on that benchmark.</p>
                         </div>
                     </section>
 
                     <section class="project-section" aria-labelledby="training-title">
                         <h2 class="section-label" id="training-title">Training on a laptop</h2>
                         <div class="project-body">
-                            <p>Flash has seven transformer layers. I tried two versions on my RTX 4060, one with three attention heads per layer and one with six. The three-head version trained faster at first, but after 10 million positions it scored 62.45% on the puzzles. Six heads got 65.14% on the same training data.</p>
-                            <p>Compiling the six-head model with <code>torch.compile</code> more than doubled training speed. The main run took 243 minutes for 150 million positions. I let the learning rate drop all the way to zero over another 10,000 steps and got 23 more puzzles right.</p>
+                            <p>Flash v5 has eight transformer layers with six attention heads each, and a narrower feed-forward block than Flash v4 had. Before the long run I tested the changes in pilots on 10 million positions. Giving every square the line-of-sight and attack geometry of the other squares was worth about 3.2 percentage points on its own. Switching the attention bias from absolute squares to relative offsets saved 65,807 parameters and still scored better, which is how the eighth layer fit under the same budget.</p>
+                            <p>The main run saw 250 million positions, plus a 10 million tail with the learning rate taken to zero. Then I fine-tuned it on its own games. The base net played 50,000 searchless games against itself, and Stockfish labelled 366,572 positions from those games. My first fine-tune ran for 2,048 steps and looked better on self-play metrics, but it had overfit to its own style and lost 119 Elo against TinyPawn David in searchless games, so I rejected it. Cutting it back to 512 steps, updating only the last block and the heads, gave the shipped net. It beats Flash v4 by 51 Elo over 1,000 searchless games and sits only 36 Elo behind David, improved from the base net’s 56 Elo deficit. I picked the checkpoint by games against other engines, not by the training curve.</p>
                         </div>
                     </section>
 
                     <section class="project-section" aria-labelledby="search-title">
                         <h2 class="section-label" id="search-title">With search</h2>
                         <div class="project-body">
-                            <p>The browser demo runs Flash on your device. It picks the highest-scoring legal move in one pass. In the native Rust engine, I can give it time to explore replies. At 400 evaluations per move, Flash solved 968 of the 1,000 puzzles I tested with search.</p>
-                            <p>I kept a separate set of 263 puzzles that Lily v2 originally missed. Flash got 90 of those right with the same search budget.</p>
-                            <p>On my Ryzen 7 7840HS, I got the time per position down from 0.82 to about 0.51&nbsp;ms on one core. I also stopped keeping extra copies of the weights in memory. The <a href="https://github.com/Vedant9500/LiNN/blob/main/docs/v4-flash-opt-2026-12-13.md">optimized engine</a> holds about 0.89 MB of weights, down from 3.95 MB. With four threads it evaluates about 7,100 positions per second.</p>
-                            <p>In games against Stockfish 19 at fixed node counts, I put Flash at roughly 2,680 &plusmn; 85 Elo. That’s an estimate from <a href="https://github.com/Vedant9500/LiNN/blob/main/docs/v4-flashlite-2026-12-13.md">my engine matches</a>. The bigger v2 still plays stronger chess, so it’s the default.</p>
-                            <p>The <a href="https://github.com/Vedant9500/LiNN">LiNN repository</a> has the Rust engine and PyTorch training code. I published the <a href="https://huggingface.co/vedant95/lily-v4-flash">917 KiB Flash weights</a> under the <a href="LICENSE.txt">MIT license</a>.</p>
+                            <p>The browser demo runs Flash v5 on your device. It picks the highest-scoring legal move in one pass. In the native Rust engine, a model can also spend time exploring replies. Flash v5 has not proven itself there yet, so its Mode C gates are still pending and the bigger v2 remains the default engine.</p>
+                            <p>The previous Flash, v4, did get measured with search. At 400 evaluations per move it solved 968 of the 1,000 puzzles I tested. I kept a separate set of 263 puzzles that Lily v2 originally missed, and v4 got 90 of those right with the same search budget. In games against Stockfish 19 at fixed node counts, I put v4 at roughly 2,680 &plusmn; 85 Elo. That’s an estimate from <a href="https://github.com/Vedant9500/LiNN/blob/main/docs/v4-flashlite-2026-12-13.md">my engine matches</a>. Flash v5 will need the same treatment before it replaces v2.</p>
+                            <p>On my Ryzen 7 7840HS, one Flash v5 evaluation takes about 0.64&nbsp;ms on a single core, up from about 0.51&nbsp;ms for v4. The extra layer costs a little speed. The weights still fit under a megabyte: 917,179 bytes in INT8. The <a href="https://github.com/Vedant9500/LiNN">LiNN repository</a> has the Rust engine and PyTorch training code. I published the <a href="https://huggingface.co/vedant95/lily-v5-flash">Flash v5 weights</a> under the <a href="LICENSE.txt">MIT license</a>, and the <a href="https://huggingface.co/vedant95/lily-v4-flash">v4 weights</a> are up there too.</p>
                         </div>
                     </section>
                 </div>

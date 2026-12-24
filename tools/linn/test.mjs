@@ -51,7 +51,7 @@ if (process.argv[2]) {
     for (let i = 0; i < 24; i++) {
         const { fen, moves, result } = position();
         assert.equal(result, '');
-        const native = execFileSync('./target/release/infer', ['nets/lily_v4_flash.bin', fen], {
+        const native = execFileSync('./target/release/infer', ['nets/lily_v5_flash.bin', fen], {
             cwd: process.argv[2], encoding: 'utf8',
             env: { ...process.env, LINN_NO_INT8: '1', LINN_NO_BF16: '1' }
         });

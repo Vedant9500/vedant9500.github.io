@@ -3,6 +3,7 @@
 mod board;
 mod net;
 mod pawn_net;
+mod prep_v2;
 
 use board::{GameOutcome, HistoryBoard};
 use cozy_chess::util::{display_san_move, display_uci_move};
