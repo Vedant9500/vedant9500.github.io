@@ -6,7 +6,7 @@
     <title>About | Vedant Deshmukh</title>
     <meta name="description" content="Vedant Deshmukh (Colossen) is a computer engineering student in India. He builds systems from scratch, mostly in Rust, C++, and Python.">
     <meta name="author" content="Vedant Deshmukh">
-    <meta name="theme-color" content="#f7f4ec">
+    <meta name="theme-color" content="#fdfbf6">
     <meta name="color-scheme" content="light">
 
     <meta property="og:title" content="About | Vedant Deshmukh">
@@ -26,99 +26,46 @@
     <link rel="canonical" href="https://colossen.com/about/">
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/bricolage-web.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../assets/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
-    <script defer src="../assets/motion.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="masthead">
-        <div class="wrap masthead-inner">
-            <div class="identity">
-                <a class="name" href="../" aria-label="Vedant Deshmukh Colossen, home">
-                    <span class="name-primary">Vedant Deshmukh</span>
-                    <span class="name-alias">Colossen</span>
-                </a>
-            </div>
-            <nav class="nav" aria-label="Primary">
-                <a href="../work/">Work</a>
-                <a href="./" aria-current="page">About</a>
-                <a href="../contact/">Contact</a>
-            </nav>
-        </div>
+    <header class="masthead wrap">
+        <a class="name" href="../" aria-label="Colossen, home">
+            <img src="../assets/icons/retriever.webp" alt="" width="32" height="32">colossen
+        </a>
+        <nav class="nav" aria-label="Primary">
+            <a href="../work/">Projects</a>
+            <a href="../about/" aria-current="page">About</a>
+            <a href="../contact/">Contact</a>
+            <button class="theme" type="button" aria-label="Night mode" title="Toggle night mode" hidden>
+                <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <use class="moon" href="../assets/theme.svg#moon"/>
+                    <use class="sun" href="../assets/theme.svg#sun"/>
+                </svg>
+            </button>
+        </nav>
     </header>
 
-    <main id="main">
-        <section class="page-head wrap" aria-labelledby="page-title">
-            <svg class="diagram" viewBox="-130 -80 260 160" fill="none" stroke="var(--ink)" aria-hidden="true">
-                <path d="M-123 0H123M0-61V77" opacity=".6" stroke-dasharray="4 5"/>
-                <text text-anchor="middle" y="-66" fill="currentColor" stroke="none" style="font: 500 15px var(--mono)">N</text>
-                <path d="M-125 0h10m-5-5v10M115 0h10m-5-5v10"/>
-                <circle r="61"/>
-                <circle r="55" stroke-width="6" stroke-dasharray="1 4"/>
-                <circle r="43"/>
-                <path d="M-39-39 39 39M39-39-39 39" stroke-dasharray="2 4"/>
-                <g class="needle">
-                    <path d="M0 54-9 0 0-54 9 0Z" fill="var(--paper)"/>
-                    <path d="M-9 0 0-54 9 0Z" fill="currentColor"/>
-                    <circle r="6" fill="var(--paper)"/>
-                    <circle r="2"/>
-                </g>
-            </svg>
-            <script>
-                // Vary the initial swing relative to the needle's resting angle.
-                const bearing = (Math.random() < .5 ? -1 : 1) * (100 + Math.random() * 210);
-                document.querySelector(".needle").style.setProperty("--bearing", bearing + "deg");
-            </script>
-            <h1 id="page-title">About</h1>
-            <p class="lede">I&rsquo;m Vedant Deshmukh, a computer engineering student in India. I got into this by training ML models and getting annoyed that I couldn&rsquo;t see what was happening inside them.</p>
-        </section>
-
-        <section class="section about-copy wrap" aria-labelledby="background-title">
-            <div class="marginal">
-                <h2 class="section-label" id="background-title">Background</h2>
-                <div class="body">
-                    <p>That annoyance pushed me down the stack into numerical solvers and native Linux tools.</p>
-                    <p>I write Rust and C++ when memory and latency matter, and Python when I need to prototype fast.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section about-copy wrap" aria-labelledby="work-title">
-            <div class="marginal">
-                <h2 class="section-label" id="work-title">Projects</h2>
-                <div class="body">
-                    <ul class="about-lanes">
-                        <li>I trained <a href="../work/linn/">Lily Flash</a>, a 740,061-parameter chess model, on my laptop.</li>
-                        <li><a href="../work/glassbox/">Glassbox</a>: symbolic regression that recovers closed-form equations from data.</li>
-                        <li><a href="../work/fmms/">FMMS</a>: fast-multipole N-body solver in Rust.</li>
-                        <li><a href="../work/freeze-bench/">freeze-bench</a>: execution-graded benchmark for coding models.</li>
-                        <li><a href="../work/hark/">Hark</a> and <a href="../work/openlmlib/">OpenLMlib</a>: a launcher and a memory tool I use daily.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section about-copy wrap" aria-labelledby="off-title">
-            <div class="marginal">
-                <h2 class="section-label" id="off-title">Off-screen</h2>
-                <div class="body">
-                    <p>I follow F1 and motorsport, and I spend too much time rebuilding my Linux setup.</p>
-                </div>
-            </div>
-        </section>
-
+    <main class="wrap about-copy" id="main">
+        <h1>About me</h1>
+        <p>I&rsquo;m Vedant Deshmukh (Colossen online). I study computer engineering in India.</p>
+        <p>I started out training ML models. It bothered me that I could get a good score and still have no idea what the model had learned.</p>
+        <p>That&rsquo;s part of why I like symbolic regression. If <a href="../work/glassbox/">Glassbox</a> gets a fit, I can actually read the equation it came up with.</p>
+        <h2>What I spend time on</h2>
+        <p>I write most of my simulations in Rust. With <a href="../work/fmms/">FMMS</a>, I thought the expensive bit would be the math. Then I profiled a run with a million bodies. Almost 12 seconds out of 20 went into walking the tree.</p>
+        <p>I trained <a href="../work/linn/">Lily Flash</a> on my laptop to see how much chess a model could learn with about a quarter of the weights of my bigger one.</p>
+        <p>I use a few of <a href="../work/">my projects</a> every day. I wrote <a href="../work/hark/">Hark</a> to launch apps on Arch and <a href="../work/openlmlib/">OpenLMlib</a> so my coding agents can pick up where they left off.</p>
+        <p>When I&rsquo;m away from the keyboard I&rsquo;m usually following Formula 1 or at the gym.</p>
     </main>
 
     <footer class="footer">
         <div class="wrap footer-inner">
-            <div class="footer-brand">
-                <p class="colophon" lang="grc">κολοσσός</p>
-                <p class="footer-meta">Colossen &middot; India &middot; IST</p>
-            </div>
+            <p class="footer-meta">Colossen &middot; India (IST)</p>
             <p class="footer-links">
                 <a href="mailto:hey@colossen.com">Email</a>
                 <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
@@ -126,11 +73,6 @@
                 <a href="https://t.me/Vedant_s_d" target="_blank" rel="noopener noreferrer">Telegram<span class="arrow" aria-hidden="true"></span></a>
                 <a href="https://discord.com/users/755421006646083736" target="_blank" rel="noopener noreferrer">Discord<span class="arrow" aria-hidden="true"></span></a>
             </p>
-            <a class="back-top" href="#top" aria-label="Back to top">
-                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path d="M10 17V3M4 9l6-6 6 6"/>
-                </svg>
-            </a>
         </div>
     </footer>
 </body>

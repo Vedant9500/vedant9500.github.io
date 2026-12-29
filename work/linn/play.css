@@ -7,43 +7,49 @@
     font-size: 1rem;
 }
 
-.flash-links a {
-    text-underline-offset: 4px;
+/* The two rows of the sprite hold the ivory and navy sets. */
+[data-piece] {
+    display: inline-block;
+    width: 26px;
+    aspect-ratio: 1;
+    background: url("pieces.webp") 0 0 / 600% 200% no-repeat;
+    pointer-events: none;
 }
 
-#play-flash, #flash button {
+.dark [data-piece], #black [data-piece], .night #play-flash [data-piece] {
+    background-position-y: 100%;
+}
+
+[data-piece="r"] { background-position-x: 20%; }
+[data-piece="n"] { background-position-x: 40%; }
+[data-piece="b"] { background-position-x: 60%; }
+[data-piece="q"] { background-position-x: 80%; }
+[data-piece="k"] { background-position-x: 100%; }
+
+#play-flash:not([hidden]), #flash button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: 580 1rem/1.2 var(--sans);
     cursor: pointer;
-    font: inherit;
+    touch-action: manipulation;
     color: inherit;
     background: transparent;
     border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    padding: 8px 14px;
-    touch-action: manipulation;
+    border-radius: 8px;
+    padding: 8px;
 }
 
 #play-flash:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 18px 10px 13px;
+    padding: 9px 18px 9px 12px;
     color: var(--paper);
     background: var(--signal);
-    border-color: var(--signal);
-    font-size: 1.0625rem;
+    border: none;
 }
 
-#play-flash svg {
-    fill: var(--paper);
-    stroke: var(--paper);
-    stroke-width: 1.7;
-    stroke-linejoin: round;
-    color: var(--signal);
-}
-
-#play-flash:hover {
+#play-flash:not([hidden]):hover {
     background: var(--ink);
-    border-color: var(--ink);
 }
 
 body:has(#flash[open]) {
@@ -52,61 +58,63 @@ body:has(#flash[open]) {
 
 #flash, #promote {
     margin: auto;
-    border: 1px solid var(--rule-strong);
-    padding: clamp(12px, 3vw, 26px);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 18px 24px 24px;
     color: var(--ink);
     background: var(--paper);
     max-height: 96dvh;
     max-width: 96vw;
     overscroll-behavior: contain;
+    box-shadow: 0 14px 60px #101f2933;
 }
 
 #flash::backdrop, #promote::backdrop {
-    background: rgb(27 25 21 / 60%);
+    background: #0c192674;
+    backdrop-filter: blur(5px);
 }
 
 #flash header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 14px;
 }
 
-#flash :is(h2, h3) {
-    font-weight: 500;
-    letter-spacing: -.03em;
-    line-height: 1.1;
-    font-size: 1.7rem;
-}
-
-#flash header span, #flash legend {
-    font: .72rem var(--mono);
-    color: var(--signal);
-    text-transform: uppercase;
-    letter-spacing: .05em;
+#flash svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 #flash #close-game {
     margin-left: auto;
-    font: 1.8rem/1 var(--serif);
-    padding: 4px;
-    width: 38px;
-    height: 38px;
+    margin-right: -6px;
+    width: 40px;
+    height: 40px;
     border: none;
 }
 
 .game-layout {
     display: grid;
-    grid-template-columns: minmax(0, clamp(320px, 68dvh, 500px)) 200px;
+    grid-template-columns: minmax(0, clamp(320px, 96dvh - 104px, 518px)) 220px;
     gap: 24px;
 }
 
 .game-side {
     display: flex;
     flex-direction: column;
+    min-height: 0;
     gap: 14px;
     font-size: 1rem;
-    line-height: 1.4;
+    line-height: 1.45;
+}
+
+#game-status {
+    font: 640 1.45rem/1.18 var(--display);
+    letter-spacing: -.025em;
 }
 
 #game-help {
@@ -115,12 +123,28 @@ body:has(#flash[open]) {
 }
 
 #moves {
+    display: grid;
+    grid-template-columns: 2.5em 1fr 1fr;
+    align-content: start;
     flex: 1 1 0;
     overflow: auto;
-    white-space: pre-wrap;
-    padding: 10px 0;
+    padding-block: 6px;
     border-block: 1px solid var(--rule);
-    font: .8125rem/1.9 var(--mono);
+    font: .9375rem/2 var(--mono);
+}
+
+#moves:empty {
+    background: url("first-move.webp") center / contain no-repeat;
+    border: none;
+}
+
+#moves span:nth-child(3n+1) {
+    color: var(--muted);
+}
+
+#moves span:last-child {
+    color: var(--signal);
+    font-weight: 500;
 }
 
 #flash fieldset {
@@ -133,31 +157,55 @@ body:has(#flash[open]) {
 #flash fieldset button {
     flex: 1;
     padding-inline: 4px;
+    background: var(--inset);
+    border-color: var(--rule);
+}
+
+#flash #undo {
+    min-height: 42px;
 }
 
 #flash legend, #promote p {
     margin-bottom: 8px;
+    font-weight: 650;
 }
 
 #flash button:disabled {
-    opacity: .45;
+    opacity: .5;
     cursor: default;
 }
 
 #flash :is(.game-side, #promote) button:enabled:hover, #flash #close-game:hover {
-    background: var(--ink);
-    color: var(--paper);
+    color: var(--signal);
+    border-color: var(--signal);
+    background: var(--inset);
+}
+
+#promote[open] {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+#promote p, #promote button:last-child {
+    grid-column: 1 / -1;
 }
 
 .chess-board {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
+    grid-template: repeat(8, 1fr) / repeat(8, 1fr);
     align-self: start;
     aspect-ratio: 1;
-    border: 1px solid var(--ink-soft);
-    background: var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
     user-select: none;
+    --pale: #f0e4c8;
+    --sea: #78a7a2;
+}
+
+.night .chess-board {
+    --pale: #cfccaf;
+    --sea: #578582;
 }
 
 #flash .chess-board button {
@@ -165,84 +213,74 @@ body:has(#flash[open]) {
     border-radius: 0;
     padding: 0;
     position: relative;
-    background: #ede1ca;
-    font: clamp(.55rem, 1.4vw, .7rem)/1 var(--mono);
-    color: #754936;
+    background: var(--pale);
+    font: 650 clamp(.55rem, 1.4vw, .72rem)/1 var(--sans);
+    color: #3e6866;
 }
 
 #flash .chess-board :is(button:nth-child(16n+2), button:nth-child(16n+4),
     button:nth-child(16n+6), button:nth-child(16n+8), button:nth-child(16n+9),
     button:nth-child(16n+11), button:nth-child(16n+13), button:nth-child(16n+15)) {
-    background: #ad795b;
-    color: #fff9ec;
+    background: var(--sea);
+    color: #fff6dd;
 }
 
 .chess-board button::before, .chess-board button::after {
     position: absolute;
-    z-index: 1;
     pointer-events: none;
 }
 
 .chess-board button::before {
     content: attr(data-rank);
-    top: 3%;
-    left: 4%;
+    top: 4%;
+    left: 5%;
 }
 
 .chess-board button::after {
     content: attr(data-file);
     bottom: 3%;
-    right: 4%;
+    right: 5%;
 }
 
-.chess-board svg {
+.chess-board [data-piece] {
     position: absolute;
-    width: 88%;
-    height: 88%;
-    inset: 6%;
-    stroke: #221e19;
-    stroke-width: 1.8;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    color: #221e19;
-    fill: #fffaf0;
-    pointer-events: none;
-}
-
-.chess-board .dark svg {
-    fill: #221e19;
-    color: var(--paper);
+    width: 84%;
+    inset: 8%;
 }
 
 .chess-board button.last {
-    box-shadow: inset 0 0 0 50px #f6cb4055;
+    box-shadow: inset 0 0 0 50px #ffcc39a8;
 }
 
 .chess-board button.check {
-    box-shadow: inset 0 0 0 50px #c5282277;
+    box-shadow: inset 0 0 0 50px #e3492abf;
 }
 
 .chess-board button.selected {
-    box-shadow: inset 0 0 0 4px #81331f;
+    box-shadow: inset 0 0 0 3px #ad431c, inset 0 0 0 50px #ffbc5499;
 }
 
-#flash .chess-board button.target {
-    background-image: radial-gradient(circle, #342a20aa 18%, transparent 20%);
+#flash .chess-board button.target:empty {
+    background-image: radial-gradient(circle, #12363499 16%, transparent 18%);
 }
 
-.chess-board .target:has(svg) {
-    box-shadow: inset 0 0 0 4px #81331f;
+.chess-board .target:not(:empty) {
+    box-shadow: inset 0 0 0 4px #ad431c;
 }
 
 .chess-board button:focus-visible {
-    z-index: 2;
-    outline: 3px solid #244c74;
+    outline: 3px solid #173956;
     outline-offset: -3px;
 }
 
-@media (max-width: 660px) {
+@media (max-width: 700px) and (min-height: 481px), (max-width: 559px) {
+    #flash, #promote {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
     .game-layout {
-        grid-template-columns: min(86vw, max(310px, 56dvh));
+        grid-template-columns: min(96vw - 28px, clamp(300px, 96dvh - 286px, 460px));
         gap: 14px;
     }
 
@@ -251,23 +289,25 @@ body:has(#flash[open]) {
         margin-bottom: 10px;
     }
 
-    #flash header span, #flash legend {
-        font-size: .62rem;
+    #flash h2 {
+        font-size: 1.4rem;
     }
 
-    #flash :is(h2, h3) {
-        font-size: 1.35rem;
+    #game-status {
+        font-size: 1.2rem;
     }
 
     .game-side {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
     }
 
     #game-help {
         font-size: .875rem;
+        margin-top: 3px;
+        min-height: 2lh;
     }
 
     #moves, #flash fieldset {
@@ -275,15 +315,59 @@ body:has(#flash[open]) {
     }
 
     #moves {
-        max-height: 3.6em;
+        height: 3.4em;
+        line-height: 1.6;
         padding: 0;
-    }
-
-    #moves:empty {
-        display: none;
+        font-size: .875rem;
     }
 
     #flash #undo {
         grid-area: 1 / 2;
+        font-size: .875rem;
+    }
+
+    #flash legend {
+        float: left;
+        margin: auto 4px auto 0;
+        font-size: .9rem;
+    }
+}
+
+/* In landscape, keep the whole board visible beside the controls. */
+@media (min-width: 560px) and (max-height: 480px) {
+    #flash[open] {
+        display: grid;
+        grid-template-columns: min(96dvh - 26px, 96vw - 260px) 200px;
+        grid-template-rows: auto 1fr;
+        gap: 8px 16px;
+        padding: 10px;
+    }
+
+    #flash header {
+        grid-area: 1 / 2;
+        margin: 0;
+        gap: 6px;
+    }
+
+    #flash h2, #game-status {
+        font-size: 1.2rem;
+    }
+
+    .game-layout {
+        display: contents;
+    }
+
+    .chess-board {
+        grid-area: 1 / 1 / 3 / 2;
+        width: 100%;
+    }
+
+    .game-side {
+        font-size: .875rem;
+        gap: 8px;
+    }
+
+    #flash legend {
+        margin-bottom: 4px;
     }
 }

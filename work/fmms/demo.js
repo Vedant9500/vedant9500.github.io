@@ -26,9 +26,18 @@
     const TILT = 0.5;
     const SIN_TILT = Math.sin(TILT);
     const COS_TILT = Math.cos(TILT);
-    const PAPER = cssValue("--paper", "#f7f4ec");
-    const INK = hexToRgb(cssValue("--ink", "#1b1915"));
-    const SHADES = [0.4, 0.62, 0.88].map((alpha) => `rgba(${INK[0]}, ${INK[1]}, ${INK[2]}, ${alpha})`);
+    let paper, shades;
+    function updateColors() {
+        paper = cssValue("--paper", "#fffbf4");
+        const ink = hexToRgb(cssValue("--ink", "#282333"));
+        shades = [0.4, 0.62, 0.88].map(alpha => `rgba(${ink.join(", ")}, ${alpha})`);
+    }
+
+    updateColors();
+    new MutationObserver(() => {
+        updateColors();
+        draw(true);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     const x = new Float64Array(N);
     const y = new Float64Array(N);
@@ -269,7 +278,7 @@
         if (!width || !height) return;
 
         ctx.globalAlpha = fresh ? 1 : 0.4;
-        ctx.fillStyle = PAPER;
+        ctx.fillStyle = paper;
         ctx.fillRect(0, 0, width, height);
         ctx.globalAlpha = 1;
 
@@ -291,7 +300,7 @@
             shade[i] = Math.min(2, Math.floor(near * 3));
         }
 
-        for (let level = 0; level < SHADES.length; level++) {
+        for (let level = 0; level < shades.length; level++) {
             ctx.beginPath();
             for (let i = 0; i < N; i++) {
                 if (shade[i] !== level) continue;
@@ -301,7 +310,7 @@
                 ctx.moveTo(sx + radius[i], sy);
                 ctx.arc(sx, sy, radius[i], 0, Math.PI * 2);
             }
-            ctx.fillStyle = SHADES[level];
+            ctx.fillStyle = shades[level];
             ctx.fill();
         }
     }

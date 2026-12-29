@@ -6,7 +6,7 @@
     <title>OpenLMlib | Vedant Deshmukh</title>
     <meta name="description" content="OpenLMlib is a local knowledge library for coding agents: 76 MCP tools over SQLite, JSON findings, and semantic search.">
     <meta name="author" content="Vedant Deshmukh">
-    <meta name="theme-color" content="#f7f4ec">
+    <meta name="theme-color" content="#fdfbf6">
     <meta name="color-scheme" content="light">
 
     <meta property="og:title" content="OpenLMlib: persistent memory for coding agents">
@@ -26,29 +26,29 @@
     <link rel="canonical" href="https://colossen.com/work/openlmlib/">
 
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../../fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/bricolage-web.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
-    <script defer src="../../assets/motion.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="masthead">
-        <div class="wrap masthead-inner">
-            <div class="identity">
-                <a class="name" href="../../" aria-label="Vedant Deshmukh Colossen, home">
-                    <span class="name-primary">Vedant Deshmukh</span>
-                    <span class="name-alias">Colossen</span>
-                </a>
-            </div>
-            <nav class="nav" aria-label="Primary">
-                <a href="../" aria-current="page">Work</a>
-                <a href="../../about/">About</a>
-                <a href="../../contact/">Contact</a>
-            </nav>
-        </div>
+    <header class="masthead wrap">
+        <a class="name" href="../../" aria-label="Colossen, home">
+            <img src="../../assets/icons/retriever.webp" alt="" width="32" height="32">colossen
+        </a>
+        <nav class="nav" aria-label="Primary">
+            <a href="../../work/" aria-current="location">Projects</a>
+            <a href="../../about/">About</a>
+            <a href="../../contact/">Contact</a>
+            <button class="theme" type="button" aria-label="Night mode" title="Toggle night mode" hidden>
+                <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <use class="moon" href="../../assets/theme.svg#moon"/>
+                    <use class="sun" href="../../assets/theme.svg#sun"/>
+                </svg>
+            </button>
+        </nav>
     </header>
 
     <main id="main">
@@ -56,8 +56,7 @@
             <div class="project-layout">
                 <header class="project-head">
                     <div class="project-head-main">
-                        <p class="crumb"><a href="../">Work</a> <span aria-hidden="true">/</span> OpenLMlib</p>
-                        <h1>OpenLMlib</h1>
+                        <h1><img class="project-icon" src="../../assets/icons/openlmlib.webp" width="40" height="40" alt="">OpenLMlib</h1>
                         <p class="project-abstract">Persistent notes for coding agents, with 76 MCP tools over a local knowledge base.</p>
                     </div>
                     <dl class="project-meta">
@@ -82,15 +81,15 @@
 
                 <div class="project-main">
                     <section class="project-section" aria-labelledby="problem-title">
-                        <h2 class="section-label" id="problem-title">Problem</h2>
+                        <h2 class="section-label" id="problem-title">Switching editors</h2>
                         <div class="project-body">
-                            <p>Coding agents have amnesia the second a session ends. Usually people fix this by dumping giant markdown transcripts into the next prompt, which burns through context and still leaves everything trapped inside a single editor.</p>
+                            <p>If an agent figures out why a test is failing, I want to be able to look that up in the next session, even if I&rsquo;ve switched editors. Pasting the whole transcript into a new prompt eats up a lot of context.</p>
                             <p>I built OpenLMlib to treat memory as a library instead. A finding carries a claim, confidence, evidence, reasoning, caveats, and tags. A session can end with a summary instead of a transcript. The agent asks for what it needs through MCP, and the same store is available to the CLI and to other agents.</p>
                         </div>
                     </section>
 
                     <section class="project-section" aria-labelledby="approach-title">
-                        <h2 class="section-label" id="approach-title">Approach</h2>
+                        <h2 class="section-label" id="approach-title">What goes into a note</h2>
                         <div class="project-body">
                             <p>Storage is local: SQLite for metadata and FTS5 search, JSON findings for portability, and a FAISS or NumPy vector index. The default embedding model is BAAI/bge-small-en-v1.5 at 384 dimensions.</p>
                             <p>The MCP server is the main surface, and everything runs against local files with no hosted service.</p>
@@ -104,7 +103,7 @@
                     </section>
 
                     <section class="project-section" aria-labelledby="result-title">
-                        <h2 class="section-label" id="result-title">Result</h2>
+                        <h2 class="section-label" id="result-title">The MCP server</h2>
                         <div class="project-body">
                             <p class="result-figure">76 <span>MCP tools</span></p>
                             <p class="result-caption">Registered in OpenLMlib v0.2.7 and checked 24 October 2026. 17 core, 11 memory, 48 collaboration.</p>
@@ -151,7 +150,7 @@
                     </section>
 
                     <section class="project-section" aria-labelledby="use-title">
-                        <h2 class="section-label" id="use-title">Use</h2>
+                        <h2 class="section-label" id="use-title">Local setup</h2>
                         <div class="project-body">
                             <p class="code-note">Install, bootstrap, and check the local setup:</p>
                             <pre class="code"><code>npm install -g openlmlib
@@ -167,7 +166,7 @@ openlmlib query "retrieval" \
                     </section>
 
                     <section class="project-section" aria-labelledby="next-title">
-                        <h2 class="section-label" id="next-title">Next</h2>
+                        <h2 class="section-label" id="next-title">Testing retrieval</h2>
                         <div class="project-body">
                             <p>I already wrote the eval harness, so the next step is running and publishing precision/recall numbers across the memory layers for each release. After that, I really need to get that cold start down.</p>
                         </div>
@@ -180,7 +179,7 @@ openlmlib query "retrieval" \
                     <span class="direction"><span class="arrow-prev" aria-hidden="true"></span>Previous</span>
                     <span class="project-name">Hark</span>
                 </a>
-                <a class="project-all" href="../">All work</a>
+                <a class="project-all" href="../">All projects</a>
                 <a class="project-fwd" href="../fmms/">
                     <span class="direction">Next<span class="arrow-next" aria-hidden="true"></span></span>
                     <span class="project-name">FMMS</span>
@@ -191,10 +190,7 @@ openlmlib query "retrieval" \
 
     <footer class="footer">
         <div class="wrap footer-inner">
-            <div class="footer-brand">
-                <p class="colophon" lang="grc">κολοσσός</p>
-                <p class="footer-meta">Colossen &middot; India &middot; IST</p>
-            </div>
+            <p class="footer-meta">Colossen &middot; India (IST)</p>
             <p class="footer-links">
                 <a href="mailto:hey@colossen.com">Email</a>
                 <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>

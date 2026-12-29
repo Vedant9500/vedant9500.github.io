@@ -27,91 +27,61 @@ CARDS = [
         "file": "og-home.png",
         "eyebrow": "Computer engineering · India",
         "title": "Vedant Deshmukh",
-        "desc": "Computer engineering student in India. I rebuild software from scratch to see how it works.",
-        "meta_left": "Lily Flash · Glassbox · FMMS · Hark",
-        "meta_right": "2026",
-        "size": 84,
+        "desc": "My projects and notes on physics simulations, Linux tools and machine learning.",
     },
     {
         "file": "og-work.png",
-        "eyebrow": "Index",
-        "title": "Work",
-        "desc": "Nine public projects, from a tiny chess transformer to a fast multipole solver.",
-        "meta_left": "Lily Flash · Glassbox · FMMS · Hark",
-        "meta_right": "2026",
-        "size": 100,
+        "eyebrow": "Vedant Deshmukh",
+        "title": "Projects",
+        "desc": "Seven public projects and a few things I’m still working on.",
     },
     {
         "file": "og-about.png",
-        "eyebrow": "Background",
+        "eyebrow": "Vedant Deshmukh",
         "title": "About",
         "desc": "I write Rust, C++, and Python, and rebuild systems to see how they work.",
-        "meta_left": "Colossen · India · IST",
-        "meta_right": "2026",
-        "size": 100,
     },
     {
         "file": "og-contact.png",
-        "eyebrow": "Telegram · Elsewhere",
+        "eyebrow": "Vedant Deshmukh",
         "title": "Contact",
         "desc": "Telegram is the fastest way to reach me. I read everything, and I reply when I can.",
-        "meta_left": "@Vedant_s_d",
-        "meta_right": "2026",
-        "size": 100,
     },
     {
         "file": "og-linn.png",
-        "eyebrow": "Selected work · Chess",
+        "eyebrow": "Vedant Deshmukh · Chess",
         "title": "Lily Flash",
         "desc": "A 740,061-parameter chess transformer that solves 77.99% of DeepMind’s puzzles without search.",
-        "meta_left": "7,799 / 10,000 puzzles · One pass per move",
-        "meta_right": "2026",
-        "size": 100,
     },
     {
         "file": "og-glassbox.png",
-        "eyebrow": "Selected work · Discovery",
+        "eyebrow": "Vedant Deshmukh · Discovery",
         "title": "Glassbox",
-        "desc": "Symbolic regression that returns a readable equation, not a black box.",
-        "meta_left": "598/615 on a 205-formula benchmark",
-        "meta_right": "2026",
-        "size": 100,
+        "desc": "Can I recover an equation from just the numbers it produced?",
     },
     {
         "file": "og-hark.png",
-        "eyebrow": "Selected work · Tooling",
+        "eyebrow": "Vedant Deshmukh · Tooling",
         "title": "Hark",
         "desc": "A native Linux command palette in Rust, with a resident daemon and a GTK4 overlay.",
-        "meta_left": "~8 µs median search · 9,100 items",
-        "meta_right": "2026",
-        "size": 100,
     },
     {
         "file": "og-openlmlib.png",
-        "eyebrow": "Selected work · Memory",
+        "eyebrow": "Vedant Deshmukh · Memory",
         "title": "OpenLMlib",
         "desc": "Persistent, searchable memory for coding agents over SQLite.",
-        "meta_left": "76 MCP tools",
-        "meta_right": "2026",
-        "size": 92,
     },
     {
         "file": "og-fmms.png",
-        "eyebrow": "Selected work · Simulation",
+        "eyebrow": "Vedant Deshmukh · Simulation",
         "title": "FMMS",
         "desc": "A fast-multipole N-body solver in Rust, with verified O(N) scaling.",
-        "meta_left": "48× faster than direct at 1M bodies",
-        "meta_right": "2026",
-        "size": 100,
     },
     {
         "file": "og-freeze-bench.png",
-        "eyebrow": "Selected work · Measurement",
+        "eyebrow": "Vedant Deshmukh · Measurement",
         "title": "freeze-bench",
         "desc": "Execution-graded benchmark for coding models. No fix, rubric, or network.",
-        "meta_left": "32 active tasks",
-        "meta_right": "2026",
-        "size": 86,
     },
 ]
 
@@ -140,16 +110,13 @@ def find_chrome() -> Path:
 def render(card: dict[str, object], chrome: Path, work: Path) -> None:
     page = TEMPLATE.read_text(encoding="utf-8")
     for token, value in {
-        "{{TITLE_SIZE}}": str(card["size"]),
         "{{EYEBROW}}": html.escape(str(card["eyebrow"])),
         "{{TITLE}}": html.escape(str(card["title"])),
         "{{DESC}}": html.escape(str(card["desc"])),
-        "{{META_LEFT}}": html.escape(str(card["meta_left"])),
-        "{{META_RIGHT}}": html.escape(str(card["meta_right"])),
     }.items():
         page = page.replace(token, value)
 
-    page = page.replace("../../fonts/", (ROOT / "fonts").as_uri() + "/")
+    page = page.replace("../../", ROOT.as_uri() + "/")
     source = work / f"{card['file']}.html"
     source.write_text(page, encoding="utf-8")
 

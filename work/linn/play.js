@@ -33,6 +33,7 @@
     function newGame(color) {
         if (busy) return;
         side = color;
+        promotion.classList.toggle('dark', side === 'b');
         selected = null;
         state = null;
         status.textContent = 'Loading Lily…';
@@ -80,15 +81,30 @@
             const name = piece === ' ' ? 'empty' : (white ? 'White ' : 'Black ') + names[type];
             tile.setAttribute('aria-label', square + ', ' + name);
             tile.setAttribute('aria-pressed', 'false');
-            tile.className = white ? 'light' : 'dark';
+            tile.className = piece !== ' ' && !white ? 'dark' : '';
             const last = data.history.at(-1)?.uci;
             tile.classList.toggle('last', last?.slice(0, 2) === square || last?.slice(2, 4) === square);
             tile.classList.toggle('check', data.check && piece === (turn === 'w' ? 'K' : 'k'));
-            tile.innerHTML = piece === ' ' ? '' :
-                '<svg aria-hidden="true" viewBox="0 0 48 48"><use href="pieces.svg#' + type + '"/></svg>';
+            tile.replaceChildren();
+            if (piece !== ' ') {
+                const icon = document.createElement('span');
+                icon.dataset.piece = type;
+                icon.setAttribute('aria-hidden', 'true');
+                tile.append(icon);
+            }
         }
-        moves.textContent = data.history.map(({ san }, i) =>
-            i % 2 ? san : (i / 2 + 1) + '. ' + san).join('  ');
+        moves.replaceChildren();
+        data.history.forEach(({ san }, i) => {
+            if (i % 2 === 0) {
+                const number = document.createElement('span');
+                number.textContent = (i / 2 + 1) + '.';
+                moves.append(number);
+            }
+            const move = document.createElement('span');
+            move.textContent = san;
+            moves.append(move);
+        });
+        moves.tabIndex = data.history.length ? 0 : -1;
         moves.scrollTop = moves.scrollHeight;
         busy = !data.result && turn !== side;
         game.querySelector('fieldset').disabled = busy;
@@ -118,9 +134,10 @@
             if (options.length > 1) {
                 promotion.showModal();
                 promotion.onclick = event => {
-                    if (event.target.tagName !== 'BUTTON') return;
+                    const button = event.target.closest('button');
+                    if (!button) return;
                     promotion.close();
-                    const move = options.find(m => m[4] === event.target.value);
+                    const move = options.find(m => m[4] === button.value);
                     if (move) send('play', { uci: move });
                 };
                 return;

@@ -17,8 +17,8 @@ C++, and Python.
 
 ## Pages
 
-- [Home](https://colossen.com/): introduction, quick facts, and personal links.
-- [Work](https://colossen.com/work/): every public project, plus a selection
+- [Home](https://colossen.com/): introduction, projects, and personal links.
+- [Projects](https://colossen.com/work/): selected public projects, plus a selection
   of private ones.
 - [About](https://colossen.com/about/): background, projects, off-screen.
 - [Contact](https://colossen.com/contact/): Telegram, email, other profiles, and location.
@@ -83,18 +83,8 @@ Natural-language search for shell commands, about 6,600 entries.
 Stack: Go.
 https://github.com/Vedant9500/WTF
 
-### CelestialSim
-RK4 N-body simulation in the browser.
-Stack: JavaScript.
-https://github.com/Vedant9500/CelestialSim
-
-### Jikan Fetcher
-Anime filler-episode list fetcher.
-Stack: Go.
-https://github.com/Vedant9500/Jikan_Filler_Fetcher
-
 ## Private work
 
 Other repositories are private until they are ready to be read. A selection is
-named with one-line descriptions on the Work page: assay, rt-approx,
+named with one-line descriptions on the Projects page: assay, rt-approx,
 rusty-ocean, grist, CLOE, VEA, AD-DSP, Blastd.

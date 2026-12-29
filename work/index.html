@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Work | Vedant Deshmukh</title>
-    <meta name="description" content="Nine projects by Vedant Deshmukh (Colossen), from symbolic regression to Linux tools.">
+    <title>Projects | Vedant Deshmukh</title>
+    <meta name="description" content="Seven projects by Vedant Deshmukh (Colossen), from symbolic regression to Linux tools.">
     <meta name="author" content="Vedant Deshmukh">
-    <meta name="theme-color" content="#f7f4ec">
+    <meta name="theme-color" content="#fdfbf6">
     <meta name="color-scheme" content="light">
 
-    <meta property="og:title" content="Work | Vedant Deshmukh">
+    <meta property="og:title" content="Projects | Vedant Deshmukh">
     <meta property="og:description" content="Projects by Vedant Deshmukh, from symbolic regression to Linux tools.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Colossen">
@@ -17,135 +17,103 @@
     <meta property="og:image" content="https://colossen.com/assets/og/og-work.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Nine public projects by Vedant Deshmukh, including Lily Flash and Glassbox.">
+    <meta property="og:image:alt" content="Seven public projects by Vedant Deshmukh, including Lily Flash and Glassbox.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Work | Vedant Deshmukh">
+    <meta name="twitter:title" content="Projects | Vedant Deshmukh">
     <meta name="twitter:description" content="Projects by Vedant Deshmukh, from symbolic regression to Linux tools.">
     <meta name="twitter:image" content="https://colossen.com/assets/og/og-work.png">
 
     <link rel="canonical" href="https://colossen.com/work/">
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/bricolage-web.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../assets/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
-    <script defer src="../assets/motion.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="masthead">
-        <div class="wrap masthead-inner">
-            <div class="identity">
-                <a class="name" href="../" aria-label="Vedant Deshmukh Colossen, home">
-                    <span class="name-primary">Vedant Deshmukh</span>
-                    <span class="name-alias">Colossen</span>
-                </a>
-            </div>
-            <nav class="nav" aria-label="Primary">
-                <a href="./" aria-current="page">Work</a>
-                <a href="../about/">About</a>
-                <a href="../contact/">Contact</a>
-            </nav>
-        </div>
+    <header class="masthead wrap">
+        <a class="name" href="../" aria-label="Colossen, home">
+            <img src="../assets/icons/retriever.webp" alt="" width="32" height="32">colossen
+        </a>
+        <nav class="nav" aria-label="Primary">
+            <a href="../work/" aria-current="page">Projects</a>
+            <a href="../about/">About</a>
+            <a href="../contact/">Contact</a>
+            <button class="theme" type="button" aria-label="Night mode" title="Toggle night mode" hidden>
+                <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <use class="moon" href="../assets/theme.svg#moon"/>
+                    <use class="sun" href="../assets/theme.svg#sun"/>
+                </svg>
+            </button>
+        </nav>
     </header>
 
     <main id="main">
         <section class="page-head wrap" aria-labelledby="page-title">
-            <svg class="diagram" viewBox="-130 -80 260 160" fill="none" stroke="var(--ink)" aria-hidden="true">
-                <path d="M-123 0H123M0-77V77" opacity=".6" stroke-dasharray="4 5"/>
-                <path d="M-125 0h10m-5-5v10M115 0h10m-5-5v10"/>
-                <circle r="62"/>
-                <circle r="56" stroke-dasharray="1 4"/>
-                <ellipse class="construction" pathLength="1" rx="112" ry="33" transform="rotate(-24)"/>
-                <ellipse class="construction" pathLength="1" rx="112" ry="33" transform="rotate(24)"/>
-                <path class="construction" pathLength="1" d="M-50 29 0-58 50 29Z"/>
-                <circle cx="102" cy="-46" r="5" fill="currentColor"/>
-                <circle r="28" fill="currentColor" stroke="none"/>
-            </svg>
-            <h1 id="page-title">Work</h1>
-            <p class="lede">Public projects, plus a few things I&rsquo;m still working on. Featured first, then by year.</p>
+            <h1 id="page-title">Projects</h1>
+            <p class="lede">The public projects are here, with a few <a href="#private-title">works in progress</a> further down.</p>
         </section>
 
         <section class="work-page wrap" aria-labelledby="list-title">
             <h2 class="vh" id="list-title">All projects</h2>
 
-            <div class="index-head" aria-hidden="true">
-                <span>#</span>
-                <span>Project</span>
-                <span>Description</span>
-                <span>Stack</span>
-                <span>Year</span>
-            </div>
 
             <ol class="index">
                 <li>
-                    <span class="num">01</span>
+                    <img class="project-icon" src="../assets/icons/linn.webp" width="40" height="40" alt="">
                     <a class="project" href="linn/"><span class="project-name">Lily Flash</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Chess transformer &middot; <span class="metric-phrase"><b class="metric">740,061</b> parameters</span></span>
+                    <span class="desc">A chess transformer with 740,061 parameters. I trained it on my laptop.</span>
                     <span class="stack">Rust, PyTorch</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">02</span>
+                    <img class="project-icon" src="../assets/icons/glassbox.webp" width="40" height="40" alt="">
                     <a class="project" href="glassbox/"><span class="project-name">Glassbox</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Symbolic regression &middot; <span class="metric-phrase"><b class="metric">598/615</b> benchmark</span></span>
+                    <span class="desc">Given a table of numbers, it tries to find the equation behind them.</span>
                     <span class="stack">Python, C++</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">03</span>
+                    <img class="project-icon" src="../assets/icons/hark.webp" width="40" height="40" alt="">
                     <a class="project" href="hark/"><span class="project-name">Hark</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Native Linux command palette &middot; <span class="metric-phrase"><b class="metric">~8&nbsp;&micro;s</b> search</span></span>
+                    <span class="desc">My Linux launcher. Searching roughly 9,100 indexed items takes about 8&nbsp;&micro;s.</span>
                     <span class="stack">Rust, GTK4</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">04</span>
+                    <img class="project-icon" src="../assets/icons/openlmlib.webp" width="40" height="40" alt="">
                     <a class="project" href="openlmlib/"><span class="project-name">OpenLMlib</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Persistent memory for coding agents &middot; <span class="metric-phrase"><b class="metric">76</b> MCP tools</span></span>
+                    <span class="desc">A local library so my coding agents can look up notes from past sessions.</span>
                     <span class="stack">Python, SQLite</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">05</span>
+                    <img class="project-icon" src="../assets/icons/fmms.webp" width="40" height="40" alt="">
                     <a class="project" href="fmms/"><span class="project-name">FMMS</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Fast-multipole N-body solver &middot; <span class="metric-phrase"><b class="metric">48&times;</b> vs direct</span></span>
+                    <span class="desc">A gravity solver for a million bodies. There&rsquo;s a smaller demo you can run here.</span>
                     <span class="stack">Rust</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">06</span>
+                    <img class="project-icon" src="../assets/icons/freeze-bench.webp" width="40" height="40" alt="">
                     <a class="project" href="freeze-bench/"><span class="project-name">freeze-bench</span><span class="arrow-next" aria-hidden="true"></span><span class="vh"> project page</span></a>
-                    <span class="desc">Execution-graded coding benchmark &middot; <span class="metric-phrase"><b class="metric">32</b> tasks</span></span>
+                    <span class="desc">I test coding models on 32 tasks with the Git history stripped out.</span>
                     <span class="stack">Shell</span>
                     <span class="year">2026</span>
                 </li>
                 <li>
-                    <span class="num">07</span>
+                    <img class="project-icon" src="../assets/icons/wtf.webp" width="40" height="40" alt="">
                     <a class="project" href="https://github.com/Vedant9500/WTF" target="_blank" rel="noopener noreferrer">WTF<span class="arrow" aria-hidden="true"></span><span class="vh"> on GitHub</span></a>
-                    <span class="desc">Natural-language shell search &middot; <span class="metric-phrase"><b class="metric">6,600</b> commands</span></span>
-                    <span class="stack">Go</span>
-                    <span class="year">2025</span>
-                </li>
-                <li>
-                    <span class="num">08</span>
-                    <a class="project" href="https://github.com/Vedant9500/CelestialSim" target="_blank" rel="noopener noreferrer">CelestialSim<span class="arrow" aria-hidden="true"></span><span class="vh"> on GitHub</span></a>
-                    <span class="desc">RK4 N-body in the browser</span>
-                    <span class="stack">JavaScript</span>
-                    <span class="year">2025</span>
-                </li>
-                <li>
-                    <span class="num">09</span>
-                    <a class="project" href="https://github.com/Vedant9500/Jikan_Filler_Fetcher" target="_blank" rel="noopener noreferrer">Jikan Fetcher<span class="arrow" aria-hidden="true"></span><span class="vh"> on GitHub</span></a>
-                    <span class="desc">Anime filler-episode lists</span>
+                    <span class="desc">Describe what you want to do and search 6,600 shell commands.</span>
                     <span class="stack">Go</span>
                     <span class="year">2025</span>
                 </li>
             </ol>
 
-            <p class="note">Forks, dotfiles, and coursework are excluded.</p>
+            <p class="note">You can find the rest on <a href="https://github.com/Vedant9500">GitHub</a>.</p>
         </section>
 
         <section class="section private wrap" aria-labelledby="private-title">
@@ -154,20 +122,20 @@
                 <div class="body">
                     <dl class="private-list">
                         <div>
-                            <dt>assay</dt>
-                            <dd>Automated code cleanup without LLMs. It only keeps a rewrite if the tests pass, golden outputs match, and it&rsquo;s actually faster.</dd>
+                            <dt id="assay">assay</dt>
+                            <dd>Cleans up Python code without an LLM. It checks the output against saved examples and runs the tests. If a rewrite is meant to speed things up, it has to win a benchmark too.</dd>
                         </div>
                         <div>
-                            <dt>rusty-ocean</dt>
-                            <dd>A real-time ocean renderer on WebGPU. Tessendorf FFT waves and a physically based sky, with no engine or rendering library.</dd>
+                            <dt id="rusty-ocean">rusty-ocean</dt>
+                            <dd>I&rsquo;m rendering an ocean in WebGPU without a game engine. The waves use a Tessendorf FFT and the same shaders run in the browser and in a native Rust app.</dd>
                         </div>
                         <div>
                             <dt>grist</dt>
-                            <dd>Compact, append-only working memory format for coding agents. Uses 40.9% of the tokens JSON would, with lossless round-tripping. Reasoning quality stayed flat in its controlled test.</dd>
+                            <dd>A plain text format for the notes coding agents take as they work. In a controlled test it used 40.9% as many tokens as JSON, with no loss of data or drop in reasoning quality.</dd>
                         </div>
                         <div>
-                            <dt>Blastd</dt>
-                            <dd>A real-time call-graph daemon for Rust, Python, and C++. Who-calls queries take microseconds, and it builds token-budgeted context packets for agents.</dd>
+                            <dt id="rt-approx">rt-approx</dt>
+                            <dd>A ray tracer with a Rust reference implementation. I compare the GPU output against it to see what I can get away with approximating.</dd>
                         </div>
                     </dl>
 
@@ -178,8 +146,8 @@
                         </summary>
                         <dl class="private-list">
                             <div>
-                                <dt>rt-approx</dt>
-                                <dd>Approximated ray and path tracing on CPU and GPU. I&rsquo;m seeing how much compute I can skip before the image actually degrades.</dd>
+                                <dt>Blastd</dt>
+                                <dd>A real-time call-graph daemon for Rust, Python, and C++. Who-calls queries take microseconds, and it builds token-budgeted context packets for agents.</dd>
                             </div>
                             <div>
                                 <dt>CLOE</dt>
@@ -204,10 +172,7 @@
 
     <footer class="footer">
         <div class="wrap footer-inner">
-            <div class="footer-brand">
-                <p class="colophon" lang="grc">κολοσσός</p>
-                <p class="footer-meta">Colossen &middot; India &middot; IST</p>
-            </div>
+            <p class="footer-meta">Colossen &middot; India (IST)</p>
             <p class="footer-links">
                 <a href="mailto:hey@colossen.com">Email</a>
                 <a href="https://github.com/Vedant9500" target="_blank" rel="noopener noreferrer">GitHub<span class="arrow" aria-hidden="true"></span></a>
