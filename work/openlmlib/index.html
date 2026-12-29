@@ -30,6 +30,7 @@
     <link rel="preload" href="../../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
+    <script defer src="../../assets/snippets.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -105,44 +106,34 @@
                     <section class="project-section" aria-labelledby="result-title">
                         <h2 class="section-label" id="result-title">The MCP server</h2>
                         <div class="project-body">
-                            <p class="result-figure">76 <span>MCP tools</span></p>
-                            <p class="result-caption">Registered in OpenLMlib v0.2.7 and checked 24 October 2026. 17 core, 11 memory, 48 collaboration.</p>
+                            <div class="result">
+                                <p class="result-figure">76 <span>MCP tools</span></p>
+                                <p class="result-caption">I counted the tools registered by the server with <code>scripts/count_mcp_tools.py</code>.</p>
+                            </div>
 
-                            <aside class="project-aside" aria-label="OpenLMlib MCP tool surface">
-                                <div class="data-pane">
-                                    <p class="data-pane-label">
-                                        <span class="data-pane-title">MCP tool surface</span>
-                                        <span class="data-pane-meta">76 tools &middot; v0.2.7</span>
-                                    </p>
-
-                                    <figure class="data-figure">
-                                        <figcaption class="data-fig-head">
-                                            <span class="data-fig-title">Three groups, one server</span>
-                                            <span class="data-fig-meta">24 Oct 2026</span>
-                                        </figcaption>
-
-                                        <ul class="bar-list tool-groups">
-                                            <li>
-                                                <span class="bar-label">Collaboration</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>
-                                                <span class="bar-value">48</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">Core library</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:35.4%"></span></span>
-                                                <span class="bar-value">17</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">Memory</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:22.9%"></span></span>
-                                                <span class="bar-value">11</span>
-                                            </li>
-                                        </ul>
-
-                                        <p class="data-note">Registered tools counted with <code>scripts/count_mcp_tools.py</code>.</p>
-                                    </figure>
-                                </div>
-                            </aside>
+                            <figure class="project-aside">
+                                <figcaption class="figure-head">
+                                    <strong>Tools by group</strong>
+                                    <span>v0.2.7 &middot; 24 Oct 2026</span>
+                                </figcaption>
+                                <ul class="bar-list tool-groups">
+                                    <li>
+                                        <span class="bar-label">Collaboration</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>
+                                        <span class="bar-value">48</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">Core library</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:35.4%"></span></span>
+                                        <span class="bar-value">17</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">Memory</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:22.9%"></span></span>
+                                        <span class="bar-value">11</span>
+                                    </li>
+                                </ul>
+                            </figure>
 
                             <p>I also track latency across 66 of the tools, with 50 warm and 10 cold iterations on Windows 11. Warm calls range from under a millisecond for simple lookups (0.28 ms for <code>session_statistics</code>) to 191 ms for <code>ingest_git_history</code>.</p>
                             <p>Cold start is still the main bottleneck: <code>session_start</code> takes about 5.1 seconds on a cold run while loading the embedding model.</p>
@@ -152,15 +143,21 @@
                     <section class="project-section" aria-labelledby="use-title">
                         <h2 class="section-label" id="use-title">Local setup</h2>
                         <div class="project-body">
-                            <p class="code-note">Install, bootstrap, and check the local setup:</p>
-                            <pre class="code"><code>npm install -g openlmlib
-openlmlib setup
-openlmlib doctor</code></pre>
-                            <p class="code-note">Register MCP clients, then query the same library from the CLI:</p>
-                            <pre class="code"><code>openlmlib mcp-config --ide vscode \
-  --ide cursor
-openlmlib query "retrieval" \
-  --final-k 5</code></pre>
+                            <p class="code-note">Install OpenLMlib and check the setup.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Shell</div>
+                                <pre class="code"><code><span class="function">npm</span> install <span class="keyword">-g</span> openlmlib
+<span class="function">openlmlib</span> setup
+<span class="function">openlmlib</span> doctor</code></pre>
+                            </div>
+                            <p class="code-note">Connect VS Code and Cursor, then query the same library from the command line.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Shell</div>
+                                <pre class="code"><code><span class="function">openlmlib</span> mcp-config <span class="keyword">--ide</span> vscode \
+  <span class="keyword">--ide</span> cursor
+<span class="function">openlmlib</span> query <span class="literal">"retrieval"</span> \
+  <span class="keyword">--final-k</span> <span class="literal">5</span></code></pre>
+                            </div>
                             <p>Setup downloads the embedding model on first run, roughly 100 to 500 MB.</p>
                         </div>
                     </section>

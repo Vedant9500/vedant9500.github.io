@@ -361,7 +361,8 @@
     function syncLabels() {
         if (liveLabel) liveLabel.textContent = running ? "Live \u00b7 " : "Paused \u00b7 ";
         if (toggle) {
-            toggle.textContent = running ? "Pause" : "Play";
+            toggle.querySelector("span").textContent = running ? "Pause" : "Play";
+            toggle.querySelector("path").setAttribute("d", running ? "M3 2h4v12H3zm6 0h4v12H9z" : "M3 2v12l11-6z");
             toggle.setAttribute("aria-label", running ? "Pause the simulation" : "Play the simulation");
         }
         canvas.setAttribute(

@@ -30,6 +30,7 @@
     <link rel="preload" href="../../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
+    <script defer src="../../assets/snippets.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -106,51 +107,42 @@
                     <section class="project-section" aria-labelledby="result-title">
                         <h2 class="section-label" id="result-title">What the model gets to see</h2>
                         <div class="project-body">
-                            <p class="result-figure">32 <span>tasks</span></p>
-                            <p class="result-caption">Active execution-graded set, drawn from 38 mined tasks. October 2026.</p>
+                            <div class="result">
+                                <p class="result-figure">32 <span>tasks</span></p>
+                                <p class="result-caption">Of the 38 tasks I collected, 32 were active in October 2026. I grade each one by running the code.</p>
+                            </div>
 
-                            <aside class="project-aside" aria-label="What freeze-bench withholds">
-                                <div class="data-pane">
-                                    <p class="data-pane-label">
-                                        <span class="data-pane-title">Task isolation</span>
-                                        <span class="data-pane-meta">32 active &middot; 38 mined</span>
-                                    </p>
-
-                                    <figure class="data-figure">
-                                        <figcaption class="data-fig-head">
-                                            <span class="data-fig-title">What the model never sees</span>
-                                            <span class="data-fig-meta">Before a run</span>
-                                        </figcaption>
-
-                                        <table class="contract">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">Removed</th>
-                                                    <th scope="col">Because</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <th scope="row">Git history</th>
-                                                    <td>No <code>log</code>, <code>show</code>, or <code>blame</code> to retrieve the fix from.</td>
-                                                </tr>
-                                                <tr>
-                                                    <th scope="row">Fix commit and gold patch</th>
-                                                    <td>The answer is not in the worktree.</td>
-                                                </tr>
-                                                <tr>
-                                                    <th scope="row">Rubrics and new tests</th>
-                                                    <td>The model cannot read its own grader.</td>
-                                                </tr>
-                                                <tr>
-                                                    <th scope="row">Network access</th>
-                                                    <td>No looking up the upstream fix mid-run.</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </figure>
-                                </div>
-                            </aside>
+                            <figure class="project-aside">
+                                <figcaption class="figure-head">
+                                    <strong>What I remove before each run</strong>
+                                </figcaption>
+                                <table class="contract">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Removed</th>
+                                            <th scope="col">Because</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Git history</th>
+                                            <td>No <code>log</code>, <code>show</code>, or <code>blame</code> to retrieve the fix from.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Fix commit and gold patch</th>
+                                            <td>The answer is not in the worktree.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Rubrics and new tests</th>
+                                            <td>The model cannot read its own grader.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Network access</th>
+                                            <td>No looking up the upstream fix mid-run.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </figure>
 
                             <p>The set is built from real work, including FMMS, Glassbox, OpenLMlib, and CLOE. Each known-answer task ships with a repro command and a regression command, so grading is just a zero/non-zero exit code instead of an LLM opinion.</p>
                         </div>
@@ -159,9 +151,12 @@
                     <section class="project-section" aria-labelledby="use-title">
                         <h2 class="section-label" id="use-title">Run a batch</h2>
                         <div class="project-body">
-                            <p class="code-note">Build a sanitized worktree, then run one model across three tasks:</p>
-                            <pre class="code"><code>scripts/make-worktree.sh ISSUE-009
-scripts/run-batch.sh "provider/model" ISSUE-009 ISSUE-011 ISSUE-039</code></pre>
+                            <p class="code-note">Build a clean worktree and run one model on three tasks.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Shell</div>
+                                <pre class="code"><code><span class="function">scripts/make-worktree.sh</span> <span class="literal">ISSUE-009</span>
+<span class="function">scripts/run-batch.sh</span> <span class="literal">"provider/model"</span> <span class="literal">ISSUE-009</span> <span class="literal">ISSUE-011</span> <span class="literal">ISSUE-039</span></code></pre>
+                            </div>
                             <p class="code-note">Grade the reports in <code>runs/</code> against the matching rubric. The rubric never enters the evaluated repository.</p>
                         </div>
                     </section>

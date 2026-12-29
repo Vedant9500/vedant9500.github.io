@@ -30,6 +30,7 @@
     <link rel="preload" href="../../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
+    <script defer src="../../assets/snippets.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -108,8 +109,10 @@
                     <section class="project-section" aria-labelledby="result-title">
                         <h2 class="section-label" id="result-title">Search time</h2>
                         <div class="project-body">
-                            <p class="result-figure">~8 <span>&micro;s</span></p>
-                            <p class="result-caption">Median isolated app search across ~9,100 indexed items, October 2026.</p>
+                            <div class="result">
+                                <p class="result-figure">~8 <span>&micro;s</span></p>
+                                <p class="result-caption">Median time to search about 9,100 indexed items in October 2026. I timed the search on its own.</p>
+                            </div>
                             <p>The binary is ~7.8 MB and idle daemon RSS is ~60&ndash;65 MB.</p>
                         </div>
                     </section>
@@ -117,11 +120,14 @@
                     <section class="project-section" aria-labelledby="use-title">
                         <h2 class="section-label" id="use-title">My Hyprland binding</h2>
                         <div class="project-body">
-                            <p class="code-note">Hyprland: keep the daemon warm and bind the cheap stub.</p>
-                            <pre class="code"><code>exec-once = hark --daemon
-bind = ALT, A, exec, hark-hotkey</code></pre>
+                            <p class="code-note">I start the daemon with Hyprland and bind Alt+A to the hotkey helper.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Hyprland</div>
+                                <pre class="code"><code><span class="function">exec-once</span> = hark <span class="keyword">--daemon</span>
+<span class="function">bind</span> = ALT, A, exec, hark-hotkey</code></pre>
+                            </div>
 
-                            <p class="subhead">A few queries it accepts:</p>
+                            <h3 class="subhead">Example searches</h3>
                             <ul class="examples">
                                 <li><code>2+2</code><span>calculator</span></li>
                                 <li><code>100 km to mi</code><span>unit conversion</span></li>

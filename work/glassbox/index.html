@@ -30,6 +30,8 @@
     <link rel="preload" href="../../fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
     <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
+    <script src="scores.js" defer></script>
+    <script defer src="../../assets/snippets.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -106,131 +108,109 @@
                     <section class="project-section" aria-labelledby="result-title">
                         <h2 class="section-label" id="result-title">How close did it get?</h2>
                         <div class="project-body">
-                            <p class="result-figure">598<span>/615</span></p>
-                            <p class="result-caption">Latest recorded full-suite run, 9 September 2026. 189 of 205 formulas exact.</p>
+                            <div class="result">
+                                <p class="result-figure">598 <span>/ 615</span></p>
+                                <p class="result-caption">Glassbox recovered 189 of 205 formulas exactly on my local benchmark. An exact match earns 3 points, an approximate match 2 and a loose match 1.</p>
+                            </div>
 
-                            <aside class="project-aside" aria-label="Glassbox benchmark summary">
-                                <div class="data-pane data-pane--two">
-                                    <p class="data-pane-label">
-                                        <span class="data-pane-title">Local benchmark</span>
-                                        <span class="data-pane-meta">205 formulas &middot; 615 max</span>
-                                    </p>
-
-                                    <figure class="data-figure">
-                                        <figcaption class="data-fig-head">
-                                            <span class="data-fig-title">Best score to date</span>
-                                            <span class="data-fig-meta">33 runs &middot; 19 May&ndash;9 Sep 2026</span>
-                                        </figcaption>
-
-                                        <svg class="gb-chart" viewBox="-20 0 568 214" width="568" height="214" role="img" aria-labelledby="gb-title gb-desc">
-                                            <title id="gb-title">Glassbox best full-suite score, May to September 2026</title>
-                                            <desc id="gb-desc">Best full-suite score after each of 33 recorded runs. The line rises from 529 on 19 May to 591 on 3 June, stays at 591 through the summer, and reaches 598 on 9 September. A single 611 run from an experimental search-power pass is excluded. It never reproduced.</desc>
-
-                                            <line class="gb-grid gb-grid-strong" x1="44" y1="168" x2="532" y2="168"/>
-                                            <line class="gb-grid" x1="44" y1="107.2" x2="532" y2="107.2"/>
-                                            <line class="gb-grid" x1="44" y1="46.3" x2="532" y2="46.3"/>
-
-                                            <text class="gb-axis" x="36" y="172" text-anchor="end">500</text>
-                                            <text class="gb-axis" x="36" y="111.2" text-anchor="end">550</text>
-                                            <text class="gb-axis" x="36" y="50.3" text-anchor="end">600</text>
-
-                                            <line class="gb-tick" x1="44" y1="168" x2="44" y2="172"/>
-                                            <text class="gb-axis" x="44" y="199" text-anchor="start">19 May</text>
-                                            <line class="gb-tick" x1="288" y1="168" x2="288" y2="172"/>
-                                            <text class="gb-axis" x="288" y="199" text-anchor="middle">3 Jun</text>
-                                            <g class="gb-x-optional">
-                                                <line class="gb-tick" x1="440.5" y1="168" x2="440.5" y2="172"/>
-                                                <text class="gb-axis" x="440.5" y="199" text-anchor="middle">26 Jul</text>
-                                            </g>
-                                            <line class="gb-tick" x1="532" y1="168" x2="532" y2="172"/>
-                                            <text class="gb-axis" x="532" y="199" text-anchor="end">9 Sep</text>
-
-                                            <path class="gb-line" d="M44.0 132.7 H74.5 V126.6 H89.8 V120.6 H120.2 V118.1 H135.5 V108.4 H196.5 V71.9 H211.8 V63.4 H242.2 V62.2 H272.8 V58.5 H288.0 V57.3 H486.2 V51.2 H501.5 V50.0 H532.0 V48.8"/>
-
-                                            <circle class="gb-dot" cx="44" cy="132.7" r="2.6"/>
-                                            <circle class="gb-dot" cx="288" cy="57.3" r="2.6"/>
-                                            <circle class="gb-dot-latest" cx="532" cy="48.8" r="4.2"/>
-
-                                            <text class="gb-value" x="44" y="159" text-anchor="start">529</text>
-                                            <text class="gb-value" x="288" y="92" text-anchor="middle">591</text>
-                                            <text class="gb-value" x="532" y="83" text-anchor="end">598</text>
-                                        </svg>
-
-                                        <p class="data-note">Best full-suite score, axis from 500. It held 588&ndash;591 from June through July, then reached 596&ndash;598 on 9 September. A single 611 run from an experimental search-power pass is excluded. It never reproduced.</p>
-                                    </figure>
-
-                                    <figure class="data-figure">
-                                        <figcaption class="data-fig-head">
-                                            <span class="data-fig-title">Where the 17 points are lost</span>
-                                            <span class="data-fig-meta">9 Sep 2026</span>
-                                        </figcaption>
-
-                                        <ul class="bar-list">
-                                            <li class="bar-zero">
-                                                <span class="bar-label"><span class="bar-no">01</span>Trivial</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0"></span></span>
-                                                <span class="bar-value">0</span>
-                                            </li>
-                                            <li class="bar-zero">
-                                                <span class="bar-label"><span class="bar-no">02</span>Simple polynomial</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0"></span></span>
-                                                <span class="bar-value">0</span>
-                                            </li>
-                                            <li class="bar-zero">
-                                                <span class="bar-label"><span class="bar-no">03</span>Basic transcendental</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0"></span></span>
-                                                <span class="bar-value">0</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label"><span class="bar-no">04</span>Nguyen suite</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:50%"></span></span>
-                                                <span class="bar-value">3</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label"><span class="bar-no">05</span>Sums &amp; products</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:16.6667%"></span></span>
-                                                <span class="bar-value">1</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label"><span class="bar-no">06</span>Rational &amp; nested</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:50%"></span></span>
-                                                <span class="bar-value">3</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label"><span class="bar-no">07</span>Hard compositions</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:66.6667%"></span></span>
-                                                <span class="bar-value">4</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label"><span class="bar-no">08</span>Frontier</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>
-                                                <span class="bar-value">6</span>
-                                            </li>
-                                        </ul>
-
-                                        <p class="data-note">Tiers 1&ndash;3 are exact. Tiers 7&ndash;8 account for 10 of the 17 lost points.</p>
-                                    </figure>
+                            <figure class="project-aside">
+                                <figcaption class="figure-head">
+                                    <strong>Best score after each run</strong>
+                                    <span>33 runs &middot; 19 May &ndash; 9 Sep 2026</span>
+                                </figcaption>
+                                <div class="score-plot">
+                                    <div class="score-grid" aria-hidden="true">
+                                        <span>600</span><span>550</span><span>500</span>
+                                    </div>
+                                    <svg viewBox="1 -615 32 115" preserveAspectRatio="none" role="img" aria-labelledby="gb-title gb-desc">
+                                        <title id="gb-title">Glassbox scores across 33 full-suite runs</title>
+                                        <desc id="gb-desc">The best score rose from 529 on 19 May to 591 on 3 June, held through July, then reached 598 on 9 September. The vertical axis starts at 500.</desc>
+                                        <!-- X is the run number, Y is the score. Close the area outside the plot. -->
+                                        <polyline transform="scale(1 -1)" vector-effect="non-scaling-stroke"
+                                            points="0,500 0,529 3,529 3,534 4,534 4,539 6,539 6,541 7,541 7,549
+                                                    11,549 11,579 12,579 12,586 14,586 14,587 16,587 16,590 17,590 17,591
+                                                    30,591 30,596 31,596 31,597 33,597 33,598 34,598 34,500"/>
+                                    </svg>
+                                    <span class="score-point start" style="--run:1; --score:529">529</span>
+                                    <span class="score-point" style="--run:17; --score:591">591</span>
+                                    <span class="score-point finish" style="--run:33; --score:598">598</span>
+                                    <div class="run-axis" aria-hidden="true">
+                                        <span>Run 1</span><span>9</span><span>17</span><span>25</span><span>33</span>
+                                    </div>
                                 </div>
-                            </aside>
-                            <p>The score is weighted: 3 for exact, 2 for approximate, 1 for loose. Most of the gain came between May and early June. The specialist path has held near 590 since, with a late push to 598.</p>
+                                <p class="data-note">The best score reached 591 on 3 June and held until September. I left out an experimental run that scored 611 because I couldn&rsquo;t reproduce it.</p>
+                            </figure>
+
+                            <figure class="project-aside">
+                                <figcaption class="figure-head">
+                                    <strong>Where I lost the 17 points</strong>
+                                    <span>9 Sep 2026</span>
+                                </figcaption>
+                                <ul class="bar-list losses">
+                                    <li class="exact">
+                                        <span class="bar-label"><span class="bar-no">1</span>Trivial</span>
+                                        <span class="marks" aria-hidden="true" style="--points:0"></span>
+                                        <span class="bar-value">0</span>
+                                    </li>
+                                    <li class="exact">
+                                        <span class="bar-label"><span class="bar-no">2</span>Simple polynomial</span>
+                                        <span class="marks" aria-hidden="true" style="--points:0"></span>
+                                        <span class="bar-value">0</span>
+                                    </li>
+                                    <li class="exact">
+                                        <span class="bar-label"><span class="bar-no">3</span>Basic transcendental</span>
+                                        <span class="marks" aria-hidden="true" style="--points:0"></span>
+                                        <span class="bar-value">0</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label"><span class="bar-no">4</span>Nguyen suite</span>
+                                        <span class="marks" aria-hidden="true" style="--points:3"></span>
+                                        <span class="bar-value">3</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label"><span class="bar-no">5</span>Sums &amp; products</span>
+                                        <span class="marks" aria-hidden="true" style="--points:1"></span>
+                                        <span class="bar-value">1</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label"><span class="bar-no">6</span>Rational &amp; nested</span>
+                                        <span class="marks" aria-hidden="true" style="--points:3"></span>
+                                        <span class="bar-value">3</span>
+                                    </li>
+                                    <li class="highlight">
+                                        <span class="bar-label"><span class="bar-no">7</span>Hard compositions</span>
+                                        <span class="marks" aria-hidden="true" style="--points:4"></span>
+                                        <span class="bar-value">4</span>
+                                    </li>
+                                    <li class="highlight">
+                                        <span class="bar-label"><span class="bar-no">8</span>Frontier</span>
+                                        <span class="marks" aria-hidden="true" style="--points:6"></span>
+                                        <span class="bar-value">6</span>
+                                    </li>
+                                </ul>
+                                <p class="data-note">All formulas in the first three tiers were exact. The last two cost me 10 points.</p>
+                            </figure>
                         </div>
                     </section>
 
                     <section class="project-section" aria-labelledby="use-title">
                         <h2 class="section-label" id="use-title">Try it with NumPy</h2>
                         <div class="project-body">
-                            <p class="code-note">The sklearn-compatible entry point:</p>
-                            <pre class="code"><code>import numpy as np
-from glassbox.sr.sklearn_wrapper import GlassboxRegressor
+                            <p class="code-note">Here&rsquo;s the same example using the scikit-learn interface.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Python</div>
+                                <pre class="code"><code><span class="keyword">import</span> numpy <span class="keyword">as</span> np
+<span class="keyword">from</span> glassbox.sr.sklearn_wrapper <span class="keyword">import</span> GlassboxRegressor
 
-X = np.linspace(-3, 3, 300).reshape(-1, 1)
-y = X[:, 0] ** 2 + np.sin(X[:, 0])
+X = np.<span class="function">linspace</span>(-<span class="literal">3</span>, <span class="literal">3</span>, <span class="literal">300</span>).<span class="function">reshape</span>(-<span class="literal">1</span>, <span class="literal">1</span>)
+y = X[:, <span class="literal">0</span>] ** <span class="literal">2</span> + np.<span class="function">sin</span>(X[:, <span class="literal">0</span>])
 
-est = GlassboxRegressor(timeout=60, random_state=42)
-est.fit(X, y)
+est = <span class="function">GlassboxRegressor</span>(timeout=<span class="literal">60</span>, random_state=<span class="literal">42</span>)
+est.<span class="function">fit</span>(X, y)
 
-print(est.get_formula())
-print(est.best_mse_)</code></pre>
+<span class="function">print</span>(est.<span class="function">get_formula</span>())
+<span class="function">print</span>(est.best_mse_)</code></pre>
+                            </div>
                         </div>
                     </section>
 

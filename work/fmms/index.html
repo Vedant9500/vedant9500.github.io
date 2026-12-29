@@ -31,6 +31,7 @@
     <script src="../../assets/theme.js"></script>
     <link rel="stylesheet" href="../../styles.css">
     <script src="demo.js" defer></script>
+    <script defer src="../../assets/snippets.js"></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -106,60 +107,52 @@
                     <section class="project-section" aria-labelledby="result-title">
                         <h2 class="section-label" id="result-title">Where the time goes</h2>
                         <div class="project-body">
-                            <p class="result-figure">48&times; <span>vs direct</span></p>
-                            <p class="result-caption">Single core, N=10&#8310;, p=8, &epsilon;=10&#8315;&#8309;, August 2026. The profile below uses eight threads.</p>
-                            <p>Right now a full N=10&#8310; step takes about 20 seconds. Almost all of it goes into the tree walk and the two serial passes. The multipole math is cheap. The bottleneck is memory layout and parallelization.</p>
+                            <div class="result">
+                                <p class="result-figure">48&times; <span>faster</span></p>
+                                <p class="result-caption">I compared FMMS with direct summation on one core using a million bodies (p = 8, &epsilon; = 10&#8315;&#8309;, August 2026).</p>
+                            </div>
+                            <p>On eight threads, one force evaluation took about 20 seconds. Almost 12 of those went into walking the tree.</p>
 
-                            <aside class="project-aside" aria-label="FMMS N=10 to the 6 force-evaluation profile">
-                                <div class="data-pane">
-                                    <p class="data-pane-label">
-                                        <span class="data-pane-title">One force evaluation</span>
-                                        <span class="data-pane-meta">N=10&#8310; &middot; 8 threads</span>
-                                    </p>
+                            <figure class="project-aside">
+                                <figcaption class="figure-head">
+                                    <strong>One force evaluation on 8 threads</strong>
+                                    <span>1 million bodies &middot; 16 Aug 2026</span>
+                                </figcaption>
+                                <ul class="bar-list">
+                                    <li class="highlight">
+                                        <span class="bar-label">Dual-tree walk</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>
+                                        <span class="bar-value">11.89s</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">f_prepass</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:37.4%"></span></span>
+                                        <span class="bar-value">4.45s</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">Tree rebuild</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:12.6%"></span></span>
+                                        <span class="bar-value">1.50s</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">Moments (P2M, M2M)</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:10.3%"></span></span>
+                                        <span class="bar-value">1.22s</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">L2P and scatter</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.9%"></span></span>
+                                        <span class="bar-value">0.46s</span>
+                                    </li>
+                                    <li>
+                                        <span class="bar-label">L2L</span>
+                                        <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.8%"></span></span>
+                                        <span class="bar-value">0.45s</span>
+                                    </li>
+                                </ul>
 
-                                    <figure class="data-figure">
-                                        <figcaption class="data-fig-head">
-                                            <span class="data-fig-title">Where the 20 seconds go</span>
-                                            <span class="data-fig-meta">16 Aug 2026</span>
-                                        </figcaption>
-
-                                        <ul class="bar-list">
-                                            <li>
-                                                <span class="bar-label">Dual-tree walk</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span>
-                                                <span class="bar-value">11.89s</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">f_prepass</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:37.4%"></span></span>
-                                                <span class="bar-value">4.45s</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">Tree rebuild</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:12.6%"></span></span>
-                                                <span class="bar-value">1.50s</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">Moments (P2M, M2M)</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:10.3%"></span></span>
-                                                <span class="bar-value">1.22s</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">L2P and scatter</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.9%"></span></span>
-                                                <span class="bar-value">0.46s</span>
-                                            </li>
-                                            <li>
-                                                <span class="bar-label">L2L</span>
-                                                <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.8%"></span></span>
-                                                <span class="bar-value">0.45s</span>
-                                            </li>
-                                        </ul>
-
-                                        <p class="data-note">Bars are scaled to the 11.89s walk. The walk is DRAM-bandwidth-bound. The serial phases beside it are the next bottleneck.</p>
-                                    </figure>
-                                </div>
-                            </aside>
+                                <p class="data-note">Memory bandwidth limits the tree walk. After that, the two serial passes take the most time.</p>
+                            </figure>
 
                             <p>Scaling fits N<sup>0.91&ndash;1.0</sup> from N=10&sup3; to N=10&#8310;. The serial sweep runs 0.73s at N=10&#8308; and 51.7s at N=10&#8310;. Momentum conservation holds to netF/|F| &asymp; 10&#8315;&#185;&#8309;.</p>
                         </div>
@@ -171,10 +164,10 @@
                             <p>A 160-body Plummer sphere, virialized and run live in the browser. This is a direct-summation demo, not the Rust solver: at this size FMM's tree bookkeeping would cost more than it saves.</p>
 
                             <aside class="project-aside demo-pane" data-demo aria-label="Live N-body simulation">
-                                <div class="data-pane">
-                                    <p class="data-pane-label">
-                                        <span class="data-pane-title"><span class="demo-live">Live &middot; </span><span data-demo-count>160</span> bodies</span>
-                                        <span class="data-pane-meta" data-demo-time aria-hidden="true">t 0.00</span>
+                                <div class="simulation">
+                                    <p class="figure-head">
+                                        <strong><span class="demo-live">Live &middot; </span><span data-demo-count>160</span> bodies</strong>
+                                        <span data-demo-time aria-hidden="true">t 0.00</span>
                                     </p>
 
                                     <div class="demo-stage">
@@ -186,11 +179,17 @@
                                     </div>
 
                                     <div class="demo-controls">
-                                        <button class="demo-control" type="button" data-demo-toggle disabled>Pause</button>
-                                        <button class="demo-control" type="button" data-demo-reset disabled>Reset</button>
+                                        <button class="demo-control" type="button" data-demo-toggle disabled>
+                                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+                                            <span>Pause</span>
+                                        </button>
+                                        <button class="demo-control" type="button" data-demo-reset disabled>
+                                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6a5.6 5.6 0 1 1 0 5M3 2v4h4" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg>
+                                            Reset
+                                        </button>
                                     </div>
 
-                                    <p class="data-note" id="demo-note">Softened gravity, leapfrog integration, equal masses. G = M = a = 1. Direct O(N&sup2;): 12,720 pair interactions per step.</p>
+                                    <p class="data-note" id="demo-note">Each step computes 12,720 pair interactions with softened gravity and leapfrog integration. All bodies have equal mass. G = M = a = 1.</p>
                                 </div>
                             </aside>
                         </div>
@@ -199,10 +198,16 @@
                     <section class="project-section" aria-labelledby="use-title">
                         <h2 class="section-label" id="use-title">Run the benchmark</h2>
                         <div class="project-body">
-                            <p class="code-note">Reproduce the N=10&#8310; phase profile:</p>
-                            <pre class="code"><code>cargo run --release -p fmm-bench -- 1000000 8 1e-5 1000000 8</code></pre>
-                            <p class="code-note">Run the force, energy, and momentum checks:</p>
-                            <pre class="code"><code>cargo test --release</code></pre>
+                            <p class="code-note">Profile a million bodies on eight threads.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Shell</div>
+                                <pre class="code"><code><span class="function">cargo</span> run <span class="keyword">--release</span> <span class="keyword">-p</span> fmm-bench -- <span class="literal">1000000</span> <span class="literal">8</span> <span class="literal">1e-5</span> <span class="literal">1000000</span> <span class="literal">8</span></code></pre>
+                            </div>
+                            <p class="code-note">Run the physics checks.</p>
+                            <div class="snippet">
+                                <div class="snippet-head">Shell</div>
+                                <pre class="code"><code><span class="function">cargo</span> test <span class="keyword">--release</span></code></pre>
+                            </div>
                         </div>
                     </section>
 
