@@ -33,12 +33,6 @@
         shades = [0.4, 0.62, 0.88].map(alpha => `rgba(${ink.join(", ")}, ${alpha})`);
     }
 
-    updateColors();
-    new MutationObserver(() => {
-        updateColors();
-        draw(true);
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-
     const x = new Float64Array(N);
     const y = new Float64Array(N);
     const z = new Float64Array(N);
@@ -65,11 +59,24 @@
     let width = 0;
     let height = 0;
 
-    if (countReadout) countReadout.textContent = String(N);
-    reset();
-    resize();
-    draw(true);
+    // Prepare the first frame near the viewport, even with reduced motion.
+    let initialized = false;
+    function initialize() {
+        initialized = true;
+        if (countReadout) countReadout.textContent = String(N);
+        updateColors();
+        reset();
+        resize();
+        new MutationObserver(() => {
+            updateColors();
+            draw(true);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
+        if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
+        window.addEventListener("resize", resize, { passive: true });
+    }
+
+    // Keep the controls in the tab order before the demo scrolls into view.
     if (toggle) {
         toggle.disabled = false;
         toggle.addEventListener("click", () => setRunning(!running));
@@ -96,13 +103,10 @@
 
     if ("IntersectionObserver" in window) {
         new IntersectionObserver((entries) => {
-            inView = entries[0].isIntersecting;
+            inView = entries.at(-1).isIntersecting;
             sync();
         }, { rootMargin: "80px" }).observe(stage);
     }
-
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
-    window.addEventListener("resize", resize, { passive: true });
     sync();
 
     function cssValue(name, fallback) {
@@ -374,6 +378,7 @@
     }
 
     function sync() {
+        if (inView && !initialized) initialize();
         if (running && inView && pageVisible) wake();
         else sleep();
         syncLabels();
@@ -390,7 +395,7 @@
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const nextWidth = Math.round(rect.width * ratio);
         const nextHeight = Math.round(rect.height * ratio);
-        if (canvas.width === nextWidth && canvas.height === nextHeight) return;
+        if (width && canvas.width === nextWidth && canvas.height === nextHeight) return;
         canvas.width = nextWidth;
         canvas.height = nextHeight;
         width = nextWidth / ratio;

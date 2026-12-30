@@ -16,7 +16,7 @@
     pointer-events: none;
 }
 
-.dark [data-piece], #black [data-piece], .night #play-flash [data-piece] {
+.dark [data-piece], #black [data-piece] {
     background-position-y: 100%;
 }
 
@@ -26,7 +26,7 @@
 [data-piece="q"] { background-position-x: 80%; }
 [data-piece="k"] { background-position-x: 100%; }
 
-#play-flash:not([hidden]), #flash button {
+#play-flash, #flash button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -41,14 +41,26 @@
     padding: 8px;
 }
 
-#play-flash:not([hidden]) {
-    padding: 9px 18px 9px 12px;
+#play-flash {
+    min-height: 44px;
+    padding: 10px 18px 10px 14px;
     color: var(--paper);
     background: var(--signal);
     border: none;
 }
 
-#play-flash:not([hidden]):hover {
+/* Keep the weights link in place while the game script loads. */
+#play-flash[hidden] {
+    visibility: hidden;
+}
+
+@media (scripting: none) {
+    #play-flash[hidden] {
+        display: none;
+    }
+}
+
+#play-flash:hover {
     background: var(--ink);
 }
 
@@ -64,7 +76,7 @@ body:has(#flash[open]) {
     color: var(--ink);
     background: var(--paper);
     max-height: 96dvh;
-    max-width: 96vw;
+    max-width: min(96vw, 100% - 16px);
     overscroll-behavior: contain;
     box-shadow: 0 14px 60px #101f2933;
 }
@@ -215,14 +227,18 @@ body:has(#flash[open]) {
     position: relative;
     background: var(--pale);
     font: 650 clamp(.55rem, 1.4vw, .72rem)/1 var(--sans);
-    color: #3e6866;
+    color: #305754;
 }
 
 #flash .chess-board :is(button:nth-child(16n+2), button:nth-child(16n+4),
     button:nth-child(16n+6), button:nth-child(16n+8), button:nth-child(16n+9),
     button:nth-child(16n+11), button:nth-child(16n+13), button:nth-child(16n+15)) {
     background: var(--sea);
-    color: #fff6dd;
+    color: #0b2b2d;
+}
+
+.night #flash .chess-board button {
+    color: #030e12;
 }
 
 .chess-board button::before, .chess-board button::after {
@@ -280,7 +296,7 @@ body:has(#flash[open]) {
     }
 
     .game-layout {
-        grid-template-columns: min(96vw - 28px, clamp(300px, 96dvh - 286px, 460px));
+        grid-template-columns: minmax(0, clamp(240px, 96dvh - 270px, 460px));
         gap: 14px;
     }
 
@@ -330,6 +346,17 @@ body:has(#flash[open]) {
         float: left;
         margin: auto 4px auto 0;
         font-size: .9rem;
+    }
+}
+
+@media (max-width: 359px) {
+    #flash #undo svg {
+        display: none;
+    }
+
+    #flash fieldset button {
+        font-size: .875rem;
+        gap: 3px;
     }
 }
 

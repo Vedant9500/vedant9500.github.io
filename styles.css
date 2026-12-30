@@ -39,18 +39,19 @@
     --rule-strong: #bbb2b3;
     --link-underline: #b1a1a0;
     --signal: #b23920;
-    --marine: #19706e;
+    --marine: #146966;
     --berry: #83485e;
-    --cursor: #f46b46;
+    --track: color-mix(in srgb, var(--marine) 12%, var(--paper));
+    --cursor: #e85f39;
     --inset: #f6efe6;
     --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     --sans: "Hanken Grotesk", system-ui, sans-serif;
     --display: "Bricolage Grotesque", var(--sans);
     --page: 820px;
     /* Give short windows smaller gaps, without shrinking type or clipping text. */
-    --space: clamp(11px, 8svh - 62px, 24px);
+    --space: clamp(11px, 7svh - 47px, 24px);
     --gutter: clamp(18px, 5vw, 40px);
-    --section-space: clamp(24px, 3vw, 36px);
+    --section-space: clamp(24px, 3vw, 32px);
     --reading-size: 1.125rem;
 }
 
@@ -65,8 +66,9 @@
         --rule-strong: #566771;
         --link-underline: #90869d;
         --signal: #ffa77b;
-        --marine: #7fd1c4;
+        --marine: #80cfc5;
         --berry: #edacc5;
+        --track: color-mix(in srgb, var(--marine) 14%, var(--paper));
         --cursor: #ffb576;
         --inset: #1b2934;
     }
@@ -125,6 +127,7 @@ a:hover {
 h1, h2 {
     font: 670 3rem/1.13 var(--display);
     letter-spacing: -.04em;
+    text-wrap: balance;
 }
 
 h2, .section-label {
@@ -185,8 +188,9 @@ p {
 
 .masthead {
     justify-content: space-between;
+    flex-wrap: wrap;
     padding-block: calc(.75 * var(--space));
-    gap: 12px;
+    gap: 0 12px;
 }
 
 .name {
@@ -197,8 +201,9 @@ p {
 }
 
 .nav {
+    flex-wrap: wrap;
     white-space: nowrap;
-    gap: clamp(18px, 3vw, 32px);
+    gap: 0 clamp(18px, 3vw, 32px);
     font-size: 1rem;
     font-weight: 560;
 }
@@ -245,16 +250,32 @@ p {
 }
 
 /* Home */
+.home, article.project {
+    container-type: inline-size;
+}
+
 .view {
+    width: 100%;
     aspect-ratio: 3.1;
     border-radius: 7px;
-    background: #d1e1e2 url("assets/coast.webp") center / cover;
+    background: #d1e1e2 url("assets/coast-small.webp") center / cover;
     margin-bottom: var(--space);
 }
 
 .night .view {
     background-color: #183246;
-    background-image: url("assets/coast-night.webp");
+    background-image: url("assets/coast-night-small.webp");
+}
+
+/* The smaller coast already covers the full column at up to 1.5x. */
+@media (min-width: 641px) and (min-resolution: 1.6dppx) {
+    .view {
+        background-image: url("assets/coast.webp");
+    }
+
+    .night .view {
+        background-image: url("assets/coast-night.webp");
+    }
 }
 
 .intro, .about-copy p, .lede {
@@ -279,7 +300,7 @@ p {
 .socials {
     flex-wrap: wrap;
     gap: 0 28px;
-    margin-block: 12px 32px;
+    margin-block: 8px 18px;
     font-size: 1rem;
     font-weight: 560;
 }
@@ -295,13 +316,14 @@ p {
     height: 18px;
 }
 
-.socials a:hover, .projects a:hover .project-name, .index a:hover {
+.socials a:hover, .projects a:is(:hover, :focus-visible) .project-name, .index a:hover {
     text-decoration: underline;
 }
 
 .projects-head {
-    gap: 18px;
-    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 18px;
 }
 
 .projects-head::before {
@@ -317,19 +339,20 @@ p {
     font-weight: 550;
     text-decoration: none;
     padding-block: 10px;
+    margin-block: -6px;
 }
 
 .projects {
     list-style: none;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px 40px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: 22px 40px;
 }
 
 .projects a {
     display: grid;
     grid-template-columns: 40px 1fr;
-    gap: 5px 14px;
+    gap: 3px 14px;
     text-decoration: none;
 }
 
@@ -352,7 +375,7 @@ p {
 .summary, .index .desc {
     color: var(--ink-soft);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
 .about-copy a, .project-abstract a {
@@ -365,7 +388,7 @@ p {
 }
 
 .page-head {
-    padding-bottom: var(--space);
+    padding-bottom: var(--section-space);
 }
 
 .about-copy p {
@@ -373,11 +396,11 @@ p {
 }
 
 .about-copy h2 {
-    margin-top: calc(1.5 * var(--space));
+    margin-top: var(--section-space);
 }
 
 .section {
-    padding-block: calc(1.25 * var(--space));
+    padding-block: var(--section-space);
     border-top: 1px solid var(--rule);
 }
 
@@ -413,6 +436,7 @@ p {
 
 .index .desc {
     grid-column: 2;
+    text-wrap: pretty;
 }
 
 .index .stack, .index .year {
@@ -437,7 +461,7 @@ p {
 }
 
 .marginal .section-label {
-    margin-bottom: var(--space);
+    margin-bottom: 16px;
 }
 
 /* Arrows follow the link color, with a minimum size for small labels. */
@@ -522,7 +546,6 @@ p {
     font-size: 1rem;
     color: var(--muted);
     border-bottom: 1px solid var(--rule);
-    transition: color 120ms ease;
 }
 
 .private-more summary::-webkit-details-marker {
@@ -564,27 +587,23 @@ p {
 .contact-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 32px;
-    margin-top: var(--space);
+    gap: 0 32px;
+    margin-top: 16px;
     font-size: 1.125rem;
 }
 
 .contact-links a {
-    text-decoration: none;
-    border-bottom: 1px solid var(--link-underline);
-    padding-bottom: 1px;
-    transition: color 120ms ease, border-color 120ms ease;
+    padding-block: 10px;
 }
 
-.contact-links a:hover {
-    color: var(--signal);
-    border-color: var(--signal);
+.contact .contact-links {
+    margin-top: -8px;
 }
 
 /* Contact page ---------------------------------------------- */
 
 .contact-email {
-    margin-bottom: var(--space);
+    margin-bottom: 20px;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -594,7 +613,6 @@ p {
     text-decoration: none;
     border-bottom: 1px solid var(--link-underline);
     padding-bottom: 2px;
-    transition: color 120ms ease, border-color 120ms ease;
 }
 
 .contact-email a:hover {
@@ -636,8 +654,8 @@ p {
 }
 
 .project-abstract {
-    margin-top: 16px;
-    max-width: 46ch;
+    margin-top: 14px;
+    max-width: 50ch;
     font-size: 1.0625rem;
     line-height: 1.55;
     color: var(--ink-soft);
@@ -647,9 +665,6 @@ p {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px 24px;
-    margin-top: 36px;
-    padding-top: 20px;
-    border-top: 1px solid var(--rule);
 }
 
 .project-meta dt {
@@ -669,7 +684,6 @@ p {
     text-decoration: none;
     border-bottom: 1px solid var(--link-underline);
     padding-bottom: 1px;
-    transition: color 120ms ease, border-color 120ms ease;
 }
 
 .project-meta a:hover {
@@ -685,9 +699,7 @@ p {
 
 .project-head .project-meta {
     grid-column: 2;
-    margin-top: 0;
     padding-top: .5rem;
-    border-top: 0;
 }
 
 .project-main {
@@ -699,7 +711,7 @@ p {
 .project-aside {
     display: block;
     width: 100%;
-    margin-block: 32px;
+    margin-block: var(--section-space);
     background: none;
     container-type: inline-size;
 }
@@ -772,7 +784,7 @@ p {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px 28px;
-    margin: 22px 0;
+    margin: 18px 0;
 }
 
 .result .result-figure {
@@ -810,6 +822,7 @@ p {
     font: 640 1.25rem/1.25 var(--display);
     letter-spacing: -.025em;
     color: var(--ink);
+    text-wrap: balance;
 }
 
 .project-body .data-note, .project-figure figcaption {
@@ -842,6 +855,7 @@ p {
 
 .snippet-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     min-height: 44px;
@@ -855,7 +869,8 @@ p {
     gap: 6px;
     align-items: center;
     justify-content: center;
-    margin-right: -8px;
+    margin-inline: auto -8px;
+    white-space: nowrap;
     padding: 0 8px;
     min-height: 44px;
     font: 600 .92rem var(--sans);
@@ -911,7 +926,7 @@ p {
 
 .examples li {
     display: grid;
-    grid-template-columns: 13.5rem 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
     padding: 0.55rem 0;
     border-bottom: 1px solid var(--rule);
@@ -925,7 +940,7 @@ p {
 }
 
 /* Six short rows read better as two columns than as one long list. */
-@media (min-width: 680px) {
+@container (min-width: 37rem) {
     .examples {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -945,7 +960,6 @@ p {
 
     .examples li span {
         text-align: right;
-        white-space: nowrap;
     }
 }
 
@@ -1099,8 +1113,8 @@ p {
 /* Glassbox. Keep labels in CSS pixels while the step plot scales. */
 .score-plot {
     position: relative;
-    height: clamp(178px, 30cqi, 246px);
-    margin: 24px 8px 3.3em 2.85em;
+    height: max(12em, clamp(178px, 30cqi, 246px));
+    margin: 0 max(10px, .65em) 3.3em 2.85em;
     font-size: min(.875rem, 5.4cqi);
     font-variant-numeric: tabular-nums;
     color: var(--muted);
@@ -1116,7 +1130,7 @@ p {
     stroke-width: 3;
     stroke-linejoin: round;
     fill: currentColor;
-    fill-opacity: .11;
+    fill-opacity: .08;
 }
 
 .score-grid {
@@ -1131,14 +1145,13 @@ p {
     height: 0;
     line-height: 0;
     margin-left: -2.85em;
-    display: flex;
+    display: grid;
+    grid-template-columns: 2.85em 1fr;
     align-items: center;
-    gap: 12px;
 }
 
 .score-grid span::after {
     content: "";
-    flex: 1;
     border-bottom: 1px dashed var(--rule-strong);
 }
 
@@ -1153,13 +1166,18 @@ p {
     grid-template-columns: 1fr 1fr 1fr 1fr 0;
 }
 
-.run-axis span:not(:first-child) {
+.run-axis span {
     width: max-content;
     transform: translateX(-50%);
 }
 
-.run-axis span:last-child {
-    transform: translateX(-100%);
+.run-axis span::before {
+    position: absolute;
+    content: "";
+    bottom: calc(100% + 5px);
+    left: 50%;
+    height: 5px;
+    border-left: 1px solid var(--rule-strong);
 }
 
 .score-point, .score-cursor, .score-readout {
@@ -1180,7 +1198,7 @@ p {
     justify-content: center;
     padding-top: 12px;
     white-space: nowrap;
-    font: 680 1.125rem/1 var(--display);
+    font: 680 min(1.125rem, 6cqi)/1 var(--display);
 }
 
 .score-point.start {
@@ -1204,6 +1222,10 @@ p {
     left: -7px;
 }
 
+.score-plot:has(input) .finish::before, .score-cursor::before {
+    box-shadow: 0 0 0 2px currentColor;
+}
+
 .score-plot input {
     position: absolute;
     inset: 0 -8px;
@@ -1216,13 +1238,14 @@ p {
 
 .score-plot:has(:focus-visible) {
     outline: 2px solid var(--signal);
-    outline-offset: 8px;
+    outline-offset: 10px;
 }
 
 .score-cursor {
     bottom: 0;
     border-left: 1px dashed currentColor;
     color: var(--signal);
+    margin-left: -1px;
 }
 
 .score-readout {
@@ -1236,6 +1259,7 @@ p {
     font-weight: 630;
     border-radius: 6px;
     padding: 4px 0;
+    line-height: 1.4;
 }
 
 .score-plot:has(.score-cursor) .score-point {
@@ -1262,6 +1286,10 @@ p {
     font-variant-numeric: tabular-nums;
 }
 
+.tool-groups li {
+    grid-template-columns: 9rem 1fr 2rem;
+}
+
 .bar-list .highlight, .linn-results tbody tr:first-child {
     --accent: var(--signal);
     font-weight: 650;
@@ -1278,7 +1306,7 @@ p {
     display: block;
     height: 12px;
     border-radius: 3px;
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    background: var(--track);
 }
 
 .bar-fill {
@@ -1306,14 +1334,11 @@ p {
 }
 
 .marks {
-    width: calc(100% * var(--points) / 6);
+    --filled: calc(100% * var(--points) / 6);
     height: 12px;
-    background: linear-gradient(to right, var(--accent) calc(100% - 4px), transparent 0)
-        0 0 / calc(100% / var(--points)) 100%;
-}
-
-.losses .exact .marks {
-    background: none;
+    background: linear-gradient(to right, transparent calc(100% - 4px), var(--paper) 0)
+            0 0 / calc(100% / 6) 100%,
+        linear-gradient(to right, var(--accent) var(--filled), var(--track) 0);
 }
 
 .losses .exact .bar-value {
@@ -1321,7 +1346,7 @@ p {
     font-weight: 400;
 }
 
-@container (max-width: 540px) {
+@container (max-width: 34rem) {
     .bar-list:not(.losses) li {
         grid-template-columns: 1fr auto;
         gap: 6px;
@@ -1333,9 +1358,13 @@ p {
     }
 
     .losses li {
-        grid-template-columns: minmax(0, 1fr) clamp(33%, 100% - 14rem, 48%) 1.25rem;
+        grid-template-columns: minmax(0, 1fr) clamp(4rem, 100% - 12.75rem, 50%) 1rem;
         gap: 8px;
         font-size: .9375rem;
+    }
+
+    .losses .bar-label {
+        grid-template-columns: 1.45em minmax(0, 1fr);
     }
 
     .marks {
@@ -1343,7 +1372,7 @@ p {
     }
 }
 
-@container (max-width: 14rem) {
+@container (max-width: 16rem) {
     .losses li {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 6px;
@@ -1411,13 +1440,14 @@ p {
     padding-right: 20px;
 }
 
-@container (max-width: 540px) {
+@container (max-width: 34rem) {
     .linn-results td:nth-child(2) {
         width: auto;
     }
 
     .linn-results .bar-track {
-        display: none;
+        inset: auto 0 5px 12px;
+        height: 4px;
     }
 
     .linn-results, .contract {
@@ -1436,6 +1466,10 @@ p {
         gap: 4px;
     }
 
+    .contract tbody tr:first-child {
+        padding-top: 0;
+    }
+
     .contract tbody :is(th,td) {
         width: auto;
         padding: 0;
@@ -1443,9 +1477,9 @@ p {
     }
 }
 
-@container (max-width: 14rem) {
+@container (max-width: 17rem) {
     .linn-results {
-        font-size: min(.9375rem, 4.7cqi);
+        font-size: min(.9375rem, 5.3cqi);
     }
 
     .linn-results thead th {
@@ -1458,7 +1492,7 @@ p {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 24px;
-    padding-top: 28px;
+    padding-top: 20px;
     border-top: 1px solid var(--rule-strong);
 }
 
@@ -1473,13 +1507,12 @@ p {
 
 .project-next a {
     text-decoration: none;
-    transition: color 120ms ease;
 }
 
 .project-next .direction {
     display: flex;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     font-size: .9375rem;
     color: var(--signal);
 }
@@ -1494,6 +1527,7 @@ p {
 }
 
 .project-next .project-all {
+    padding-block: 10px;
     justify-self: center;
     font-size: 1rem;
     color: var(--ink-soft);
@@ -1506,34 +1540,32 @@ p {
     color: var(--signal);
 }
 
-@media (max-width: 760px) {
+@container (max-width: 42rem) {
     .project-head {
         display: block;
     }
 
     .project-head .project-meta {
-        margin-top: 24px;
-        padding-top: 20px;
+        margin-top: 18px;
+        padding-top: 16px;
+        gap: 12px 20px;
         border-top: 1px solid var(--rule);
+    }
+}
+
+@container (32rem <= width <= 42rem) {
+    .project-meta {
+        grid-template-columns: auto auto auto auto;
     }
 }
 
 @media (max-width: 720px) {
     .project-head h1 {
-        font-size: clamp(1.875rem, 9.7vw, 2.625rem);
+        font-size: min(13cqi, clamp(1.875rem, 9.7vw, 2.625rem));
     }
 
     .project-abstract {
         font-size: 1rem;
-    }
-
-    .project-meta {
-        margin-top: 24px;
-        gap: 14px 24px;
-    }
-
-    .project-aside {
-        margin-block: 24px;
     }
 
     .project-section .section-label {
@@ -1541,10 +1573,10 @@ p {
     }
 }
 
-@media (max-width: 480px) {
+@container (max-width: 26rem) {
     .project-next {
         grid-template-columns: 1fr 1fr;
-        gap: 24px 12px;
+        gap: 8px 12px;
     }
 
     .project-next .project-all {
@@ -1553,7 +1585,7 @@ p {
     }
 }
 
-@media (max-width: 520px) {
+@container (max-width: 29rem) {
     .examples li {
         grid-template-columns: 1fr;
         gap: 0.15rem;
@@ -1612,9 +1644,8 @@ p {
     }
 
     .home .view {
-        width: 100%;
-        max-height: max(234px, 100svh - 654px);
-        background-position: center 16%;
+        max-height: max(234px, 20svh + 64px);
+        background-position: center 18%;
     }
 
     .home > :is(.view, .intro, section) {
@@ -1623,12 +1654,6 @@ p {
 
     .home h1 {
         font-size: clamp(2.4rem, 5.1vw, 2.75rem);
-    }
-
-    .home .socials {
-        grid-area: 2 / 2;
-        margin: 0;
-        gap: 20px;
     }
 
     .home .intro {
@@ -1642,19 +1667,24 @@ p {
     }
 
     .projects-head {
-        margin-bottom: var(--space);
+        margin-bottom: max(14px, var(--space));
     }
 
     .projects {
         row-gap: max(18px, var(--space));
     }
 
-    .projects a {
-        row-gap: 3px;
-    }
-
     .summary {
         line-height: 1.4;
+    }
+
+    /* Stack the links when larger text would squeeze the name. */
+    @container (min-width: 41rem) {
+        .home .socials {
+            grid-area: 2 / 2;
+            margin: 0;
+            gap: 20px;
+        }
     }
 }
 
@@ -1668,6 +1698,15 @@ p {
         gap: 0 12px;
     }
 
+    .intro {
+        margin-top: 10px;
+        line-height: 1.6;
+    }
+
+    .intro p + p {
+        margin-top: 8px;
+    }
+
     .projects {
         column-gap: 22px;
     }
@@ -1676,9 +1715,18 @@ p {
         column-gap: 12px;
     }
 
+    .summary, .index .desc {
+        line-height: 1.45;
+    }
+
     .index li {
         grid-template-columns: 40px 1fr auto;
-        gap: 6px 14px;
+        gap: 4px 12px;
+        padding-block: 16px;
+    }
+
+    .index .project-icon {
+        align-self: start;
     }
 
     .index .desc {
@@ -1711,7 +1759,7 @@ p {
     }
 
     .nav {
-        gap: 14px;
+        column-gap: 14px;
         font-size: .9375rem;
     }
 
@@ -1726,13 +1774,9 @@ p {
 
     .view {
         aspect-ratio: 2.15;
+        max-height: 200px;
         background-position: 84% center;
-        background-image: url("assets/coast-small.webp");
-        margin-bottom: 22px;
-    }
-
-    .night .view {
-        background-image: url("assets/coast-night-small.webp");
+        margin-bottom: 16px;
     }
 
     h1 {
@@ -1743,20 +1787,17 @@ p {
         font-size: 1.0625rem;
     }
 
-    .projects {
-        grid-template-columns: 1fr;
-        row-gap: 24px;
+    .home h1 {
+        font-size: min(17cqi, clamp(1.875rem, 9.7vw, 2.625rem));
     }
 
     .projects-head {
-        margin-bottom: 18px;
-        gap: 14px;
+        column-gap: 14px;
     }
 
     .socials {
-        font-size: .875rem;
+        font-size: .9375rem;
         gap: 0 18px;
-        margin-bottom: 24px;
     }
 
     .private-list > div {
@@ -1770,7 +1811,8 @@ p {
 
     .contact-links {
         display: grid;
-        grid-template-columns: repeat(2, max-content);
+        grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+        max-width: 21rem;
         justify-items: start;
         font-size: 1rem;
     }
@@ -1780,7 +1822,7 @@ p {
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 410px) {
     .name {
         font-size: 0;
         gap: 0;
@@ -1792,7 +1834,7 @@ p {
     }
 
     .nav {
-        gap: clamp(12px, 4.6vw, 18px);
+        column-gap: clamp(12px, 4.6vw, 18px);
     }
 
     .socials {
@@ -1807,11 +1849,11 @@ p {
 @media (max-width: 355px) {
     .nav, .socials {
         font-size: .875rem;
-        gap: 12px;
+        column-gap: 12px;
     }
 
     .masthead {
-        gap: 6px;
+        column-gap: 6px;
     }
 
     .nav .theme {
